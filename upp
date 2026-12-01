@@ -1,0 +1,3953 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LevelUp" />
+  <title>LevelUp Personal — Hábitos, Salud y Enfoque</title>
+
+  <!-- Ícono SVG Inline para Favicons y Pantalla de Inicio (PWA) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 12L16 36h14l-3 16 21-24H34l1-16z' fill='%23090d16'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 12L16 36h14l-3 16 21-24H34l1-16z' fill='%23090d16'/%3E%3C/svg%3E" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js para analítica visual -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            card: '#111827',
+            cardHover: '#161f33',
+            borderDark: '#1f2937',
+          },
+          gridTemplateColumns: {
+            '15': 'repeat(15, minmax(0, 1fr))',
+            '20': 'repeat(20, minmax(0, 1fr))',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y scrollbar personalizado para modo oscuro */
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Animaciones suaves */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(16, 185, 129, 0.5); }
+    }
+    .rank-glow {
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    /* Personalización de inputs date y time en modo oscuro */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+
+    /* Evitar desbordamiento horizontal en móviles */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-10 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR FIJA (HEADER) CON RANGO Y NIVEL                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo y Título -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+            LevelUp <span class="text-emerald-400">Personal</span>
+          </h1>
+          <button onclick="openRanksModal()" class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 hover:text-emerald-200 transition-colors">
+            <span id="header-rank-badge">Nivel 1 • Principiante</span>
+            <span class="text-slate-500">▸</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegación Desktop (Oculta en móvil, visible en md+) -->
+      <nav class="hidden md:flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button onclick="switchTab('hoy')" id="nav-desk-hoy" class="nav-desk-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+          Hoy
+        </button>
+        <button onclick="switchTab('graficas')" id="nav-desk-graficas" class="nav-desk-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+          Gráficas
+        </button>
+        <button onclick="switchTab('fisico')" id="nav-desk-fisico" class="nav-desk-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+          Físico
+        </button>
+        <button onclick="switchTab('historial')" id="nav-desk-historial" class="nav-desk-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+          Historial
+        </button>
+      </nav>
+
+      <!-- Botones de Utilidad: Recordatorios/PWA y Respaldo JSON -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openRemindersModal()" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition-colors" title="Recordatorios y App en celular">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span class="hidden sm:inline">Avisos</span>
+        </button>
+        <button onclick="openBackupModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition-colors" title="Respaldar o restaurar datos">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Respaldo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL                                                  -->
+  <!-- ===================================================================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-5">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: "HOY" (REGISTRO DIARIO INTERACTIVO)                      -->
+    <!-- =================================================================== -->
+    <section id="tab-hoy" class="tab-content space-y-5 fade-in">
+      
+      <!-- TARJETA DE NIVEL, RANGO Y XP (SISTEMA DE PROGRESIÓN) -->
+      <div onclick="openRanksModal()" class="cursor-pointer bg-gradient-to-r from-slate-900 via-[#111b2e] to-slate-900 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 shadow-xl rank-glow transition-all hover:border-emerald-400/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <!-- Emblema SVG dinámico del Rango -->
+            <div id="rank-emblem-container" class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0 shadow-inner">
+              <!-- Renderizado por JS -->
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="xp-level-pill" class="px-2.5 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  NIVEL 1
+                </span>
+                <span id="xp-rank-title" class="text-base sm:text-lg font-extrabold text-white">Principiante</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5" id="xp-rank-subtitle">Construyendo los cimientos de tu disciplina diaria</p>
+            </div>
+          </div>
+
+          <!-- Barra de XP hacia el siguiente nivel -->
+          <div class="sm:w-64 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-400" id="xp-today-earned">+0 XP hoy</span>
+              <span class="font-semibold text-slate-300" id="xp-progress-numbers">0 / 150 XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
+              <div id="xp-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span id="xp-total-label">Total acumulado: 0 XP</span>
+              <span class="text-emerald-400 font-semibold">Ver rangos ▸</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTA REGLA DE ORO: "NUNCA FALLAR 2 DÍAS SEGUIDOS" (DINÁMICA) -->
+      <div id="never-miss-twice-banner" class="hidden bg-gradient-to-r from-amber-950/60 to-rose-950/50 border border-amber-500/40 rounded-2xl p-3.5 sm:p-4 flex items-start gap-3 fade-in">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="text-xs space-y-1">
+          <div class="font-extrabold text-amber-300">⚡ Regla de Oro: Nunca falles 2 días seguidos</div>
+          <p class="text-slate-200 leading-relaxed">
+            Ayer quedó por debajo del 75%. No busques la perfección hoy, busca mantener tu identidad: si el día está pesado, activa el <strong>Modo Día Difícil</strong> y cumple tu mínimo viable.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. CABECERA DE FECHA, PROGRESO GENERAL, MODO DÍA DIFÍCIL Y RACHA -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400" id="date-relative-label">Hoy</span>
+              <span id="autosave-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-bold text-emerald-300 transition-all duration-300" title="Cada toque o texto se guarda al instante en tu dispositivo">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="autosave-status-text">Guardado automático</span>
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white capitalize mt-0.5" id="date-formatted-title">Cargando fecha...</h2>
+          </div>
+          
+          <!-- Selector de Fecha Rápido -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="selectQuickDate(-1)" id="btn-date-yesterday" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+              Ayer
+            </button>
+            <button onclick="selectQuickDate(0)" id="btn-date-today" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white border border-emerald-500 transition-all">
+              Hoy
+            </button>
+            <input type="date" id="date-picker-input" onchange="selectCustomDate(this.value)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 text-slate-200 border border-slate-700 focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Barra de Herramientas Conductuales: Modo Día Difícil + Revisión Semanal -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 border border-slate-800/90 rounded-xl p-2.5">
+          <button onclick="toggleHardDayMode()" id="btn-hard-day-mode" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all">
+            <span>🛡️ Modo Día Difícil: OFF</span>
+          </button>
+
+          <button onclick="openWeeklyReviewModal()" id="btn-weekly-review" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-xs font-bold text-violet-300 transition-all">
+            <span>🗓️ Revisión Semanal</span>
+            <span id="weekly-review-dot" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          </button>
+        </div>
+
+        <!-- Banner informativo cuando Modo Día Difícil está activo -->
+        <div id="hard-day-active-info" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-xs text-amber-200 flex items-center justify-between gap-2">
+          <span>🛡️ <strong>Modo Mínimo Viable activo:</strong> Metas ajustadas (Skincare esencial, 2 min de meditación, 1 serie base de ejercicio) para proteger tu constancia.</span>
+        </div>
+
+        <!-- Progreso General y Racha con Escudo -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <div class="sm:col-span-2 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400">Progreso diario total</span>
+              <span class="text-base font-extrabold text-emerald-400" id="daily-progress-text">0%</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
+              <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400" id="daily-progress-subtext">Completa al menos 75% para mantener tu racha activa.</p>
+          </div>
+
+          <!-- Tarjeta de Racha Actual + Escudo de Racha -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between sm:justify-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Racha</span>
+                <span id="streak-shield-badge" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30" title="Cada 7 días de racha ganas 1 escudo que protege un fallo aislado">🛡️ Escudo</span>
+              </div>
+              <div class="text-lg font-extrabold text-white"><span id="streak-counter">0</span> <span class="text-xs font-medium text-slate-400">días (≥75%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CUIDADO DE LA PIEL (SKINCARE) E HIGIENE -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <h3 class="text-base font-bold text-white">Cuidado de la Piel e Higiene</h3>
+          </div>
+          <span id="skincare-summary-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">0/10</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="skincare-list-container">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+
+        <!-- Guía desplegable para Masaje Facial -->
+        <div id="facial-massage-guide" class="hidden bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-3.5 text-xs text-cyan-100 space-y-2 fade-in">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-300 flex items-center gap-1.5">
+              ✨ Guía Rápida de Masaje Facial (3-5 min)
+            </span>
+            <button onclick="toggleMassageGuide()" class="text-cyan-400 hover:text-white font-bold px-2 py-0.5 rounded">✕</button>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-200 leading-relaxed">
+            <li><strong>Preparación:</strong> Hazlo siempre con crema hidratante o la cara húmeda para no irritar ni estirar la piel.</li>
+            <li><strong>Drenaje central:</strong> Realiza movimientos suaves y ascendentes desde el centro del rostro (nariz/mejillas) hacia las orejas.</li>
+            <li><strong>Desinflamar:</strong> Baja suavemente con las yemas de los dedos por los lados del cuello hasta la clavícula para drenar líquidos.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 3. MENTE Y ESPIRITUALIDAD (ORAR Y MEDITAR) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
+          <h3 class="text-base font-bold text-white">Mente y Espiritualidad</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Tarjeta A: Oración Diaria -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-white text-sm">🙏 Oración diaria <span class="text-[10px] font-bold text-amber-400 ml-1">+30 XP</span></h4>
+                <p class="text-xs text-slate-400 mt-0.5">Conexión espiritual, gratitud y enfoque interior</p>
+              </div>
+              <button onclick="togglePrayer()" id="btn-prayer-status" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0">
+                No hecho
+              </button>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Intención o agradecimiento del día (opcional)</label>
+              <input type="text" id="prayer-note-input" oninput="updatePrayerNote(this.value)" placeholder="Ej. Agradezco por mi salud y enfoque hoy..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Tarjeta B: Meditación por Minutos -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-white text-sm">🧘 Meditación consciente <span class="text-[10px] font-bold text-amber-400 ml-1">+25 XP</span></h4>
+                <p class="text-xs text-slate-400 mt-0.5">Silencio mental y respiración profunda</p>
+              </div>
+              <span id="badge-meditation-status" class="px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0">
+                No hecho
+              </span>
+            </div>
+
+            <!-- Selector de meta de minutos (incluye 2m para Modo Día Difícil) -->
+            <div class="flex items-center justify-between gap-2 bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span class="text-xs text-slate-400 font-medium pl-1">Meta:</span>
+              <div class="flex items-center gap-1 flex-wrap" id="meditation-goal-buttons">
+                <button onclick="setMeditationGoal(2)" data-min="2" class="med-goal-btn px-2 py-1 rounded-lg text-xs font-semibold" title="Mínimo viable">2m</button>
+                <button onclick="setMeditationGoal(5)" data-min="5" class="med-goal-btn px-2.5 py-1 rounded-lg text-xs font-semibold">5m</button>
+                <button onclick="setMeditationGoal(10)" data-min="10" class="med-goal-btn px-2.5 py-1 rounded-lg text-xs font-semibold">10m</button>
+                <button onclick="setMeditationGoal(15)" data-min="15" class="med-goal-btn px-2.5 py-1 rounded-lg text-xs font-semibold">15m</button>
+                <button onclick="setMeditationGoal(20)" data-min="20" class="med-goal-btn px-2.5 py-1 rounded-lg text-xs font-semibold">20m</button>
+              </div>
+            </div>
+
+            <!-- Temporizador y controles -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="text-2xl font-extrabold font-mono tracking-tight text-white" id="meditation-timer-display">10:00</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleMeditationTimer()" id="btn-meditation-toggle" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all">
+                  Iniciar
+                </button>
+                <button onclick="resetMeditationTimer()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all" title="Reiniciar">
+                  ↺
+                </button>
+                <button onclick="completeMeditationManual()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-900/50 text-emerald-400 border border-slate-700 text-xs font-semibold transition-all" title="Marcar como completado manualmente">
+                  ✓ Manual
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. HIDRATACIÓN DIARIA Y 5. REGISTRO DE SUEÑO (GRID 2 COLUMNAS EN DESKTOP) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- 4. Hidratación Diaria -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <h3 class="text-base font-bold text-white">Hidratación Diaria <span class="text-[10px] font-bold text-amber-400 ml-1">+30 XP</span></h3>
+            </div>
+            <span id="water-status-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold border">No hecho</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between">
+              <div>
+                <span class="text-2xl font-extrabold text-sky-400" id="water-current-display">0.00</span>
+                <span class="text-sm font-semibold text-slate-400"> / <span id="water-goal-display">2.50</span> L</span>
+              </div>
+              <button onclick="editWaterGoal()" class="text-[11px] font-semibold text-slate-400 hover:text-sky-400 underline">
+                Cambiar meta
+              </button>
+            </div>
+
+            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+              <div id="water-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Botones rápidos -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="adjustWater(-0.25)" class="py-2.5 px-2 rounded-xl bg-slate-950 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-500/40 text-xs font-bold text-slate-300 hover:text-rose-300 transition-all">
+              -250 ml
+            </button>
+            <button onclick="adjustWater(0.25)" class="py-2.5 px-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-xs font-bold text-sky-300 transition-all">
+              +250 ml
+            </button>
+            <button onclick="adjustWater(0.50)" class="py-2.5 px-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white shadow-md shadow-sky-600/20 transition-all">
+              +500 ml
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Registro de Sueño -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+              <h3 class="text-base font-bold text-white">Registro de Sueño <span class="text-[10px] font-bold text-amber-400 ml-1">+35 XP</span></h3>
+            </div>
+            <span id="sleep-status-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold border">No hecho</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Hora en que me dormí</label>
+              <input type="time" id="sleep-start-input" onchange="updateSleepTimes()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-bold text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Hora en que desperté</label>
+              <input type="time" id="sleep-end-input" onchange="updateSleepTimes()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-bold text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-400">Total dormido (Meta: 7.0 - 8.5 hrs)</div>
+              <div class="text-lg font-extrabold text-white" id="sleep-total-display">-- hrs</div>
+            </div>
+            <div id="sleep-feedback-text" class="text-xs font-semibold text-slate-400 text-right">
+              Registra tus horas
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 6. ALIMENTACIÓN Y BITÁCORA DE COMIDA MALA CON DISPARADORES -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="text-base font-bold text-white">Alimentación y Control de Antojos</h3>
+          </div>
+        </div>
+
+        <!-- Comidas saludables -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="meals-list-container">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Control de comida chatarra -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+            <div>
+              <h4 class="text-sm font-bold text-white">🥗 Cero comida mala hoy <span class="text-[10px] font-bold text-amber-400 ml-1">+40 XP</span></h4>
+              <p class="text-xs text-slate-400">Mantén el día limpio de refrescos, ultraprocesados o exceso de azúcar</p>
+            </div>
+            <button onclick="toggleZeroJunkFood()" id="btn-zero-junk" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all self-start sm:self-center shrink-0">
+              No hecho
+            </button>
+          </div>
+
+          <!-- Formulario rápido con Disparadores para registrar comida mala -->
+          <div class="bg-slate-950/50 border border-slate-800/90 rounded-xl p-3.5 space-y-3">
+            <div class="text-xs font-semibold text-slate-300">¿Comiste algo fuera de plan? Anótalo e identifica el disparador:</div>
+            
+            <!-- Selector rápido de disparadores -->
+            <div class="flex flex-wrap items-center gap-1.5" id="junk-trigger-pills">
+              <span class="text-[11px] text-slate-400 mr-1">Disparador:</span>
+              <button type="button" onclick="selectJunkTrigger('Estrés')" data-trigger="Estrés" class="junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all">😰 Estrés</button>
+              <button type="button" onclick="selectJunkTrigger('Aburrimiento')" data-trigger="Aburrimiento" class="junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all">🥱 Aburrimiento</button>
+              <button type="button" onclick="selectJunkTrigger('Desvelo')" data-trigger="Desvelo" class="junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all">🌙 Desvelo</button>
+              <button type="button" onclick="selectJunkTrigger('Antojo social')" data-trigger="Antojo social" class="junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all">🍻 Antojo social</button>
+              <button type="button" onclick="selectJunkTrigger('Ansiedad')" data-trigger="Ansiedad" class="junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all">⚡ Ansiedad</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="junk-food-name" placeholder="Ej. Refresco y pan dulce..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500" />
+              <div class="flex gap-2">
+                <input type="time" id="junk-food-time" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-white focus:outline-none focus:border-rose-500" />
+                <button onclick="addJunkFoodEntry()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shrink-0">
+                  + Anotar
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista visible de comida mala del día -->
+            <div id="junk-food-list" class="space-y-1.5 pt-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. TOP 3 PRIORIDADES, TIEMPO EDITANDO, POMODORO Y SONIDO AMBIENTAL -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <h3 class="text-base font-bold text-white">Enfoque Profundo, Prioridades y Cronómetros</h3>
+          </div>
+          <span class="text-[11px] font-semibold text-amber-400">+15 XP por hora enfocada • +15 XP por prioridad</span>
+        </div>
+
+        <!-- TOP 3 PRIORIDADES DEL DÍA -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">🎯 Top 3 Prioridades del Día (Resultados Reales)</span>
+            <span id="priorities-summary-badge" class="text-[11px] font-bold text-slate-400">0/3</span>
+          </div>
+          <div class="space-y-2" id="top-priorities-container">
+            <!-- 3 filas renderizadas por JS -->
+          </div>
+        </div>
+
+        <!-- BARRA DE MODO POMODORO Y SONIDO AMBIENTAL (WEB AUDIO API) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <!-- Modo Pomodoro -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">🍅 Modo de Temporizador</span>
+              <span id="pomodoro-cycles-badge" class="text-[11px] font-bold text-amber-400">Ciclos hoy: 0</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setFocusMode('free')" data-fmode="free" class="focus-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">⏱️ Libre</button>
+              <button onclick="setFocusMode('pomo25')" data-fmode="pomo25" class="focus-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">🍅 Pomodoro 25/5</button>
+              <button onclick="setFocusMode('pomo50')" data-fmode="pomo50" class="focus-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">🔥 Profundo 50/10</button>
+            </div>
+            <!-- Panel activo de Pomodoro (visible si no es modo libre) -->
+            <div id="pomodoro-active-panel" class="hidden bg-slate-900 border border-amber-500/30 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <span id="pomodoro-phase-label" class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">SESIÓN DE ENFOQUE</span>
+                <span id="pomodoro-countdown-display" class="text-xl font-extrabold font-mono text-white">25:00</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select id="pomodoro-target-select" onchange="setPomodoroTarget(this.value)" class="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-200">
+                  <option value="editing">🎬 Editando</option>
+                  <option value="study">📚 Estudiando</option>
+                </select>
+                <button onclick="togglePomodoroTimer()" id="btn-pomodoro-toggle" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">▶ Iniciar</button>
+                <button onclick="resetPomodoroTimer()" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold" title="Reiniciar ciclo">↺</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generador de Sonido Ambiental (Web Audio API) -->
+          <div class="space-y-2 lg:border-l lg:border-slate-800 lg:pl-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">🎧 Sonido Ambiental de Enfoque</span>
+              <span id="ambient-sound-status" class="text-[10px] font-semibold text-slate-400">Apagado</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setAmbientSound('off')" data-sound="off" class="ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">🔇 Off</button>
+              <button onclick="setAmbientSound('rain')" data-sound="rain" class="ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">🌧️ Lluvia</button>
+              <button onclick="setAmbientSound('brown')" data-sound="brown" class="ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">☕ Ruido Café</button>
+              <button onclick="setAmbientSound('waves')" data-sound="waves" class="ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all">🌊 Olas</button>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <span class="text-[11px] text-slate-400">Volumen:</span>
+              <input type="range" id="ambient-volume-slider" min="0.05" max="0.8" step="0.05" value="0.3" oninput="updateAmbientVolume(this.value)" class="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloques de Tiempo Editando y Estudio -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Bloque A: Editando videos / proyecto creativo -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-white">🎬 Editando videos / proyecto</h4>
+                <p class="text-[11px] text-slate-400">Producción creativa y edición</p>
+              </div>
+              <span id="badge-editing-status" class="px-2.5 py-1 rounded-lg text-xs font-bold border">0m</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-800">
+              <span class="text-2xl font-extrabold font-mono text-amber-400" id="timer-editing-display">00:00:00</span>
+              <button onclick="toggleFocusTimer('editing')" id="btn-timer-editing" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition-all">
+                ▶ Iniciar
+              </button>
+            </div>
+
+            <!-- Ingreso manual -->
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-[11px] text-slate-400 shrink-0">Ajuste manual:</span>
+              <input type="number" id="manual-edit-hrs" min="0" max="24" placeholder="Hrs" class="w-16 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white text-center" />
+              <input type="number" id="manual-edit-mins" min="0" max="59" placeholder="Min" class="w-16 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white text-center" />
+              <button onclick="setManualFocusTime('editing')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-all">
+                Fijar
+              </button>
+            </div>
+          </div>
+
+          <!-- Bloque B: Horas de estudio / repaso -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-white">📚 Horas de estudio / repaso</h4>
+                <p class="text-[11px] text-slate-400">Aprendizaje activo y lectura</p>
+              </div>
+              <span id="badge-study-status" class="px-2.5 py-1 rounded-lg text-xs font-bold border">0m</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-800">
+              <span class="text-2xl font-extrabold font-mono text-emerald-400" id="timer-study-display">00:00:00</span>
+              <button onclick="toggleFocusTimer('study')" id="btn-timer-study" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition-all">
+                ▶ Iniciar
+              </button>
+            </div>
+
+            <!-- Ingreso manual -->
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-[11px] text-slate-400 shrink-0">Ajuste manual:</span>
+              <input type="number" id="manual-study-hrs" min="0" max="24" placeholder="Hrs" class="w-16 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white text-center" />
+              <input type="number" id="manual-study-mins" min="0" max="59" placeholder="Min" class="w-16 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white text-center" />
+              <button onclick="setManualFocusTime('study')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-all">
+                Fijar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. ENTRENAMIENTO EN CASA Y ENERGÍA -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <h3 class="text-base font-bold text-white">Entrenamiento en Casa y Energía <span class="text-[10px] font-bold text-amber-400 ml-1">+50 XP</span></h3>
+          </div>
+          <button onclick="toggleWorkoutDone()" id="btn-workout-done" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all self-start sm:self-center">
+            No hecho
+          </button>
+        </div>
+
+        <!-- Selector de Rutina del Día -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-2">Rutina seleccionada del día:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="workout-routine-buttons">
+            <button onclick="selectWorkoutRoutine('Tren Superior / Empuje')" data-routine="Tren Superior / Empuje" class="routine-btn px-3 py-2.5 rounded-xl text-xs font-bold border text-center transition-all">
+              💪 Tren Superior
+            </button>
+            <button onclick="selectWorkoutRoutine('Pierna y Core')" data-routine="Pierna y Core" class="routine-btn px-3 py-2.5 rounded-xl text-xs font-bold border text-center transition-all">
+              🦵 Pierna y Core
+            </button>
+            <button onclick="selectWorkoutRoutine('Full Body')" data-routine="Full Body" class="routine-btn px-3 py-2.5 rounded-xl text-xs font-bold border text-center transition-all">
+              🔥 Full Body
+            </button>
+            <button onclick="selectWorkoutRoutine('Descanso')" data-routine="Descanso" class="routine-btn px-3 py-2.5 rounded-xl text-xs font-bold border text-center transition-all">
+              🧘 Descanso
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Ejercicios en Casa -->
+        <div class="space-y-2.5" id="exercises-container">
+          <!-- Renderizado dinámico con series, repeticiones máximas y detección de Nuevo Récord -->
+        </div>
+
+        <!-- Nivel de Ánimo / Energía y Nota Libre -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-semibold text-slate-300">⚡ Nivel de ánimo y energía del día</label>
+              <span class="text-sm font-extrabold text-emerald-400" id="mood-value-display">7 / 10</span>
+            </div>
+            <div class="grid grid-cols-10 gap-1" id="mood-scale-buttons">
+              <!-- Botones 1 al 10 -->
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">📝 Nota libre del día (reflexión, logros, ajustes)</label>
+            <textarea id="daily-free-note" oninput="updateDailyNote(this.value)" rows="2" placeholder="¿Cómo te sentiste hoy? ¿Qué puedes mejorar mañana?" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: "GRÁFICAS" (ANALÍTICA VISUAL + DETECTOR DE PATRONES)     -->
+    <!-- =================================================================== -->
+    <section id="tab-graficas" class="tab-content hidden space-y-5 fade-in">
+      
+      <!-- Cabecera y Filtro de Rango -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Analítica y Progreso Visual</h2>
+          <p class="text-xs text-slate-400">Visualiza tu constancia, correlaciones ocultas y evolución corporal</p>
+        </div>
+        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 self-start">
+          <button onclick="setChartRange(7)" data-range="7" class="chart-range-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">7 días</button>
+          <button onclick="setChartRange(30)" data-range="30" class="chart-range-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">30 días</button>
+          <button onclick="setChartRange(0)" data-range="0" class="chart-range-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Todo</button>
+        </div>
+      </div>
+
+      <!-- DETECTOR AUTOMÁTICO DE PATRONES (CORRELACIONES INTELIGENTES) -->
+      <div class="bg-gradient-to-br from-slate-900 via-[#11192e] to-violet-950/30 border border-violet-500/30 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-violet-300 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">🧠 Detector Automático de Patrones</h3>
+              <p class="text-[11px] text-slate-400">Correlaciones calculadas automáticamente a partir de tus registros reales</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="pattern-detector-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- KPIs de Cumplimiento (Oración, Skincare, Cero Comida Mala) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">🙏 Cumplimiento Oración</div>
+          <div class="text-2xl font-extrabold text-violet-400 mt-1" id="kpi-prayer-pct">0%</div>
+          <div class="text-[11px] text-slate-500 mt-0.5" id="kpi-prayer-sub">0 de 0 días</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">✨ Cumplimiento Skincare</div>
+          <div class="text-2xl font-extrabold text-cyan-400 mt-1" id="kpi-skincare-pct">0%</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Promedio de rutina diaria</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">🥗 Días Cero Comida Mala</div>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-1" id="kpi-clean-pct">0%</div>
+          <div class="text-[11px] text-slate-500 mt-0.5" id="kpi-clean-sub">0 días limpios</div>
+        </div>
+      </div>
+
+      <!-- Mapa de Calor estilo GitHub (Últimos 60 días) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">🟩 Constancia Últimos 60 Días</h3>
+            <p class="text-[11px] text-slate-400">Intensidad según porcentaje de hábitos completados cada día</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+            <span>Menos</span>
+            <span class="w-3 h-3 rounded-sm bg-slate-800 border border-slate-700"></span>
+            <span class="w-3 h-3 rounded-sm bg-emerald-900"></span>
+            <span class="w-3 h-3 rounded-sm bg-emerald-700"></span>
+            <span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
+            <span class="w-3 h-3 rounded-sm bg-emerald-400"></span>
+            <span>Más</span>
+          </div>
+        </div>
+        <div id="github-heatmap-grid" class="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-20 gap-1.5 pt-1">
+          <!-- 60 celdas generadas por JS -->
+        </div>
+      </div>
+
+      <!-- Grid de Gráficas Chart.js -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 1. Evolución de Peso -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-white mb-3">⚖️ Evolución de Peso Corporal (kg)</h3>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-weight"></canvas>
+          </div>
+        </div>
+
+        <!-- 2. Horas de Sueño -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-white mb-3">😴 Horas de Sueño por Día (Meta: 7 - 8.5h)</h3>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-sleep"></canvas>
+          </div>
+        </div>
+
+        <!-- 3. Horas Editando vs Estudiando -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-white mb-3">🎬 Horas Editando vs. 📚 Estudiando</h3>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-focus"></canvas>
+          </div>
+        </div>
+
+        <!-- 4. Consumo de Agua vs Meta -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-white mb-3">💧 Consumo de Agua Diaria (Litros)</h3>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-water"></canvas>
+          </div>
+        </div>
+
+        <!-- 5. Minutos Meditados -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 lg:col-span-2">
+          <h3 class="text-sm font-bold text-white mb-3">🧘 Minutos Meditados por Día</h3>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-meditation"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: "FÍSICO" (PESO, ESTATURA Y COMPARATIVAS)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-fisico" class="tab-content hidden space-y-5 fade-in">
+      
+      <!-- Tarjeta Destacada: Comparativa Día 1 vs Actualidad -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Evolución Real</span>
+            <h2 class="text-lg font-extrabold text-white">Comparativa: Día 1 vs. Actualidad</h2>
+          </div>
+          <span id="comp-days-badge" class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+            0 días
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="physical-comparison-cards">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- Configuración de Estatura y Nuevo Registro Físico -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        
+        <!-- Estatura e IMC Actual -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <h3 class="text-base font-bold text-white">📏 Estatura e IMC</h3>
+          
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Mi Estatura (cm)</label>
+            <div class="flex gap-2">
+              <input type="number" id="physical-height-input" min="100" max="250" step="1" placeholder="175" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+              <button onclick="saveUserHeight()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all">
+                Guardar
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1">
+            <div class="text-xs text-slate-400">Índice de Masa Corporal (IMC) Actual</div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-extrabold text-white" id="bmi-value-display">--</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300" id="bmi-category-display">Sin datos</span>
+            </div>
+            <p class="text-[11px] text-slate-500 pt-1">Rango saludable estándar: 18.5 – 24.9 kg/m²</p>
+          </div>
+        </div>
+
+        <!-- Formulario para Registrar Nueva Medición -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 lg:col-span-2 space-y-4">
+          <h3 class="text-base font-bold text-white">➕ Registrar Nueva Medición</h3>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Fecha</label>
+              <input type="date" id="phys-record-date" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Peso (kg) *</label>
+              <input type="number" id="phys-record-weight" step="0.1" min="20" max="350" placeholder="Ej. 74.5" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Cintura (cm - opcional)</label>
+              <input type="number" id="phys-record-waist" step="0.5" min="30" max="250" placeholder="Ej. 82.0" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="phys-record-note" placeholder="Nota física (ej. En ayunas, post entrenamiento, buena energía...)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <button onclick="addPhysicalRecord()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20 transition-all shrink-0">
+              Guardar Medición
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla con Historial de Mediciones Físicas -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-white">📋 Historial de Mediciones Corporales</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] font-bold uppercase text-slate-400">
+                <th class="py-2.5 px-3">Fecha</th>
+                <th class="py-2.5 px-3">Peso</th>
+                <th class="py-2.5 px-3">IMC</th>
+                <th class="py-2.5 px-3">Cintura</th>
+                <th class="py-2.5 px-3">Nota</th>
+                <th class="py-2.5 px-3 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="physical-records-tbody" class="divide-y divide-slate-800/60 text-xs">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: "HISTORIAL" (BITÁCORA COMPLETA Y REVISIONES SEMANALES)   -->
+    <!-- =================================================================== -->
+    <section id="tab-historial" class="tab-content hidden space-y-5 fade-in">
+      
+      <!-- Buscador y Filtros -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Bitácora e Historial Completo</h2>
+            <p class="text-xs text-slate-400">Revisa el detalle de cada día registrado, disparadores y revisiones semanales</p>
+          </div>
+          <div class="flex items-center gap-2 self-start">
+            <button onclick="openWeeklyReviewModal()" class="px-3 py-1 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-xs font-bold text-violet-300 transition-all">
+              🗓️ Revisión Semanal
+            </button>
+            <span id="history-count-badge" class="text-xs font-bold px-3 py-1 rounded-xl bg-slate-800 text-slate-300">0 días</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="history-search-input" oninput="renderHistoryTab()" placeholder="Buscar por nota, oración, comida mala, disparador o rutina..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <select id="history-filter-select" onchange="renderHistoryTab()" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="all">Todos los días</option>
+            <option value="prayer_yes">🙏 Oración: Hecho</option>
+            <option value="prayer_no">🙏 Oración: No hecho</option>
+            <option value="meditation_yes">🧘 Meditación: Hecho</option>
+            <option value="junk_zero">🥗 Cero comida mala: Hecho</option>
+            <option value="junk_had">🍔 Con comida mala anotada</option>
+            <option value="workout_yes">💪 Entrenamiento: Hecho</option>
+            <option value="hard_day">🛡️ Modo Día Difícil</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bitácora de Revisiones Semanales Guardadas -->
+      <div id="weekly-reviews-history-box" class="hidden bg-slate-900/90 border border-violet-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-extrabold text-violet-300">🗓️ Revisiones Semanales Guardadas</h3>
+        <div id="weekly-reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Lista Cronológica de Tarjetas del Historial -->
+      <div id="history-cards-container" class="space-y-3.5">
+        <!-- Renderizado dinámico -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA PARA MÓVILES                        -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#090d16]/95 backdrop-blur-lg border-t border-slate-800 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button onclick="switchTab('hoy')" id="nav-mob-hoy" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Hoy</span>
+      </button>
+      <button onclick="switchTab('graficas')" id="nav-mob-graficas" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+        </svg>
+        <span>Gráficas</span>
+      </button>
+      <button onclick="switchTab('fisico')" id="nav-mob-fisico" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+        </svg>
+        <span>Físico</span>
+      </button>
+      <button onclick="switchTab('historial')" id="nav-mob-historial" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Historial</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE ESCALERA DE RANGOS Y SISTEMA DE XP                           -->
+  <!-- ===================================================================== -->
+  <div id="ranks-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between sticky top-0 bg-slate-900 pb-2 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-extrabold text-white">🏆 Sistema de Niveles, XP y Rangos</h3>
+          <p class="text-[11px] text-slate-400">Cada nivel requiere más experiencia que el anterior</p>
+        </div>
+        <button onclick="closeRanksModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
+      </div>
+
+      <!-- Escalera de Rangos -->
+      <div id="ranks-ladder-list" class="space-y-2.5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Tabla de Ganancia de XP -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs">
+        <div class="font-bold text-emerald-400">⚡ ¿Cómo ganas XP cada día?</div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300">
+          <div>• Entrenamiento hecho: <strong class="text-amber-400">+50 XP</strong></div>
+          <div>• Cero comida mala: <strong class="text-amber-400">+40 XP</strong></div>
+          <div>• Sueño óptimo (7-8.5h): <strong class="text-amber-400">+35 XP</strong></div>
+          <div>• Oración diaria: <strong class="text-amber-400">+30 XP</strong></div>
+          <div>• Meta de agua: <strong class="text-amber-400">+30 XP</strong></div>
+          <div>• Meditación: <strong class="text-amber-400">+25 XP</strong></div>
+          <div>• Skincare (10 ítems): <strong class="text-amber-400">+50 XP</strong></div>
+          <div>• Prioridad Top 3: <strong class="text-amber-400">+15 XP c/u</strong></div>
+          <div>• Enfoque (edit/estudio): <strong class="text-amber-400">+15 XP/hr</strong></div>
+          <div>• Revisión semanal: <strong class="text-amber-400">+60 XP</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE REVISIÓN SEMANAL GUIADA                                      -->
+  <!-- ===================================================================== -->
+  <div id="weekly-review-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-violet-500/40 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-violet-400">Reflexión de 2 minutos (+60 XP)</span>
+          <h3 class="text-base font-extrabold text-white">🗓️ Revisión Semanal Guiada</h3>
+        </div>
+        <button onclick="closeWeeklyReviewModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">1. ¿Cuál fue mi mayor victoria esta semana?</label>
+          <textarea id="wr-q1" rows="2" placeholder="Ej. Mantener mi racha de oración y entrenar 4 días seguidos..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">2. ¿Qué hábito me costó más trabajo y qué obstáculo lo provocó?</label>
+          <textarea id="wr-q2" rows="2" placeholder="Ej. Dormirme tarde por quedarme editando sin alarma..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">3. ¿Cuál será mi ajuste #1 para la próxima semana?</label>
+          <textarea id="wr-q3" rows="2" placeholder="Ej. Apagar pantallas a las 11:00 p.m. y preparar mi botella de agua desde la mañana..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeWeeklyReviewModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Cancelar</button>
+        <button onclick="saveWeeklyReview()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-extrabold text-white shadow-lg shadow-violet-600/25">
+          Guardar Revisión (+60 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE RECORDATORIOS LOCALES Y APP EN CELULAR (PWA)                 -->
+  <!-- ===================================================================== -->
+  <div id="reminders-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">🔔 Recordatorios y App Móvil</h3>
+        <button onclick="closeRemindersModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
+      </div>
+
+      <!-- Configuración de Recordatorios en el Navegador -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sky-400">⏰ Avisos automáticos (mientras está abierta)</span>
+          <button onclick="requestBrowserNotificationPerm()" id="btn-notif-perm" class="px-2.5 py-1 rounded-lg bg-sky-600/20 border border-sky-500/40 text-[11px] font-bold text-sky-300">
+            Activar permisos
+          </button>
+        </div>
+
+        <label class="flex items-center justify-between cursor-pointer pt-1">
+          <span class="text-slate-200">💧 Recordatorio de agua cada 2 horas</span>
+          <input type="checkbox" id="rem-water-check" onchange="saveReminderSettings()" class="w-4 h-4 accent-emerald-500 rounded" />
+        </label>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <label class="flex items-center gap-2 cursor-pointer text-slate-200">
+            <input type="checkbox" id="rem-night-check" onchange="saveReminderSettings()" class="w-4 h-4 accent-emerald-500 rounded" />
+            <span>🌙 Cierre nocturno (Skincare + Oración)</span>
+          </label>
+          <input type="time" id="rem-night-time" value="22:00" onchange="saveReminderSettings()" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white" />
+        </div>
+      </div>
+
+      <!-- Guía rápida para instalar en celular -->
+      <div class="bg-emerald-950/25 border border-emerald-500/30 rounded-xl p-3.5 space-y-2 text-xs">
+        <div class="font-bold text-emerald-300">📲 Úsala como App en tu Celular (Pantalla Completa)</div>
+        <p class="text-slate-300 leading-relaxed">
+          Esta web está configurada como <strong>Aplicación Web Progresiva (PWA)</strong>:
+        </p>
+        <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-300">
+          <li><strong>En Android (Chrome):</strong> Toca los 3 puntos arriba a la derecha (⋮) → <em>"Agregar a la pantalla principal"</em> o <em>"Instalar aplicación"</em>.</li>
+          <li><strong>En iPhone (Safari):</strong> Toca el botón Compartir (cuadro con flecha) → <em>"Agregar a inicio"</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE RESPALDO JSON (EXPORTAR / IMPORTAR)                          -->
+  <!-- ===================================================================== -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">💾 Respaldo y Datos</h3>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
+      </div>
+      
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Tus avances, niveles XP, historial y mediciones se guardan automáticamente en este navegador. Descarga un archivo <strong>.json</strong> periódicamente para respaldar tu progreso o transferirlo a otro dispositivo.
+      </p>
+
+      <div class="space-y-2.5 pt-1">
+        <button onclick="exportBackupJSON()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition-all">
+          <span>⬇️ Exportar respaldo (.json)</span>
+        </button>
+
+        <label class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all">
+          <span>⬆️ Importar respaldo (.json)</span>
+          <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800">
+        <p class="text-[11px] text-slate-400 mb-2">¿Quieres probar cómo lucen las gráficas, niveles y el detector de patrones?</p>
+        <button onclick="loadDemoDataConfirm()" class="w-full py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-semibold text-amber-400 transition-all">
+          ✨ Cargar 14 días de ejemplo (sin borrar hoy)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO PARA CONFIGURAR META DE AGUA -->
+  <div id="custom-prompt-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl fade-in">
+      <h3 id="prompt-modal-title" class="text-base font-extrabold text-white">Configurar</h3>
+      <p id="prompt-modal-desc" class="text-xs text-slate-300"></p>
+      <div id="prompt-modal-input-wrap">
+        <input type="number" id="prompt-modal-input" step="0.1" min="0.5" max="10" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closePromptModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Cancelar</button>
+        <button id="prompt-modal-confirm-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN FLOTANTE -->
+  <div id="toast-notification" class="fixed top-16 right-4 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-[-8px]">
+    <div class="bg-slate-900 border border-emerald-500/40 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Guardado</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA DE LA APLICACIÓN                           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * CONFIGURACIÓN PWA DINÁMICA (MANIFIESTO PARA PANTALLA DE INICIO)
+     */
+    (function setupPWAManifest() {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2310b981'/%3E%3Cpath d='M105 32L48 108h42l-9 52 63-72h-42l3-56z' fill='%23090d16'/%3E%3C/svg%3E";
+        const manifest = {
+          name: "LevelUp Personal",
+          short_name: "LevelUp",
+          description: "Sistema integral de hábitos, salud, entrenamiento y enfoque",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#090d16",
+          theme_color: "#090d16",
+          icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) { /* Ignorar si el sandbox restringe blob manifest */ }
+    })();
+
+    /**
+     * CONSTANTES Y DEFINICIONES DEL SISTEMA
+     */
+    const STORAGE_KEY = 'levelup_personal_v1';
+
+    const SKINCARE_ITEMS = [
+      { id: 'face_am', label: 'Lavado de cara (Mañana)', icon: '☀️', essential: true },
+      { id: 'face_pm', label: 'Lavado de cara (Noche)', icon: '🌙', essential: true },
+      { id: 'moisturizer', label: 'Crema hidratante', icon: '🧴', essential: false },
+      { id: 'sunscreen', label: 'Bloqueador solar (día)', icon: '🛡️', essential: false },
+      { id: 'facial_massage', label: 'Masaje facial (3-5 min)', icon: '💆', hasGuide: true, essential: false },
+      { id: 'teeth_am', label: 'Lavado de dientes (Mañana)', icon: '🪥', essential: true },
+      { id: 'teeth_pm_noon', label: 'Lavado de dientes (Tarde)', icon: '🦷', essential: false },
+      { id: 'teeth_night', label: 'Lavado de dientes (Noche)', icon: '✨', essential: true },
+      { id: 'shower', label: 'Baño diario', icon: '🚿', essential: false },
+      { id: 'tidy_room', label: 'Ordenar cuarto / tender cama', icon: '🛏️', essential: false }
+    ];
+
+    const MEAL_ITEMS = [
+      { id: 'breakfast', label: 'Desayuno completo', icon: '🍳' },
+      { id: 'lunch', label: 'Comida con proteína', icon: '🍗' },
+      { id: 'dinner', label: 'Cena ligera', icon: '🥗' }
+    ];
+
+    const EXERCISE_LIST = [
+      { id: 'pushups', label: 'Lagartijas', unit: 'reps' },
+      { id: 'squats', label: 'Sentadillas', unit: 'reps' },
+      { id: 'lunges', label: 'Desplantes', unit: 'reps' },
+      { id: 'dips', label: 'Fondos en silla', unit: 'reps' },
+      { id: 'plank', label: 'Plancha', unit: 'seg' },
+      { id: 'abs', label: 'Abdominales', unit: 'reps' }
+    ];
+
+    /**
+     * DEFINICIÓN DE RANGOS PROGRESIVOS Y EMBLEMAS SVG
+     */
+    const RANKS_CONFIG = [
+      {
+        minLevel: 1,
+        maxLevel: 2,
+        title: 'Principiante',
+        subtitle: 'Iniciando el camino de la autodisciplina',
+        colorClass: 'text-emerald-400',
+        borderClass: 'border-emerald-500/40',
+        bgClass: 'bg-emerald-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 4L33 10V20C33 28.5 27.4 35.4 20 38C12.6 35.4 7 28.5 7 20V10L20 4Z" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+          <circle cx="20" cy="20" r="5" fill="#34d399"/>
+        </svg>`
+      },
+      {
+        minLevel: 3,
+        maxLevel: 5,
+        title: 'Aprendiz Constante',
+        subtitle: 'Tus hábitos empiezan a volverse automáticos',
+        colorClass: 'text-cyan-400',
+        borderClass: 'border-cyan-500/40',
+        bgClass: 'bg-cyan-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 3L34 10V20C34 29 28 36 20 38.5C12 36 6 29 6 20V10L20 3Z" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M20 11L23 17L29 18L24.5 22.5L25.5 28.5L20 25.5L14.5 28.5L15.5 22.5L11 18L17 17L20 11Z" fill="#22d3ee"/>
+        </svg>`
+      },
+      {
+        minLevel: 6,
+        maxLevel: 9,
+        title: 'Disciplinado',
+        subtitle: 'Control mental y físico por encima del promedio',
+        colorClass: 'text-sky-400',
+        borderClass: 'border-sky-500/40',
+        bgClass: 'bg-sky-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 3L35 9V20C35 29.5 28.5 36.5 20 39C11.5 36.5 5 29.5 5 20V9L20 3Z" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M13 21L18 26L28 15" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        minLevel: 10,
+        maxLevel: 14,
+        title: 'Estratega',
+        subtitle: 'Dominio total de tu tiempo, energía y enfoque',
+        colorClass: 'text-violet-400',
+        borderClass: 'border-violet-500/40',
+        bgClass: 'bg-violet-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 2L35 9V20C35 30 28.5 36.5 20 39C11.5 36.5 5 30 5 20V9L20 2Z" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+          <polygon points="20,10 27,20 20,30 13,20" fill="#a78bfa"/>
+        </svg>`
+      },
+      {
+        minLevel: 15,
+        maxLevel: 20,
+        title: 'Maestro de Hábitos',
+        subtitle: 'Inquebrantable ante la fricción y las excusas',
+        colorClass: 'text-amber-400',
+        borderClass: 'border-amber-500/40',
+        bgClass: 'bg-amber-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 2L35 9V20C35 30 28.5 36.5 20 39C11.5 36.5 5 30 5 20V9L20 2Z" fill="#451a03" stroke="#fbbf24" stroke-width="2.2"/>
+          <path d="M12 24L14 14L20 18L26 14L28 24H12Z" fill="#fbbf24"/>
+        </svg>`
+      },
+      {
+        minLevel: 21,
+        maxLevel: 999,
+        title: 'Leyenda LevelUp',
+        subtitle: 'Excelencia sostenida día tras día',
+        colorClass: 'text-rose-400',
+        borderClass: 'border-rose-500/50',
+        bgClass: 'bg-rose-500/15',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+          <path d="M20 2L36 9V20C36 30.5 29 37 20 39.5C11 37 4 30.5 4 20V9L20 2Z" fill="#4c0519" stroke="#fb7185" stroke-width="2.2"/>
+          <path d="M20 8L23.5 16.5L32 17.5L25.5 23L27.5 31.5L20 27L12.5 31.5L14.5 23L8 17.5L16.5 16.5L20 8Z" fill="#fbbf24" stroke="#fb7185" stroke-width="1"/>
+        </svg>`
+      }
+    ];
+
+    /**
+     * ESTADO GLOBAL DE LA APLICACIÓN
+     */
+    let appState = {
+      settings: {
+        waterGoalLiters: 2.5,
+        heightCm: 175,
+        reminders: {
+          waterEvery2h: false,
+          nightCheck: false,
+          nightTime: '22:00'
+        }
+      },
+      days: {}, // Mapa por fecha 'YYYY-MM-DD'
+      physicalRecords: [], // Array de { id, date, weight, waist, note }
+      weeklyReviews: {}, // Mapa por semana 'YYYY-Www' -> { weekKey, dateSaved, q1, q2, q3 }
+      lastKnownLevel: 1,
+      activeTimers: {
+        meditation: {
+          running: false,
+          remainingSeconds: 600,
+          lastTick: null,
+          dateKey: null
+        },
+        editing: {
+          running: false,
+          lastTick: null,
+          dateKey: null
+        },
+        study: {
+          running: false,
+          lastTick: null,
+          dateKey: null
+        },
+        pomodoro: {
+          mode: 'free', // 'free' | 'pomo25' | 'pomo50'
+          phase: 'work', // 'work' | 'break'
+          target: 'editing', // 'editing' | 'study'
+          running: false,
+          remainingSeconds: 1500,
+          lastTick: null,
+          dateKey: null
+        }
+      }
+    };
+
+    let currentTab = 'hoy';
+    let selectedDateKey = getTodayKey();
+    let selectedJunkTrigger = 'Antojo social';
+    let currentChartRange = 7;
+    let chartInstances = {};
+    let masterInterval = null;
+    let lastReminderMinuteChecked = '';
+
+    /**
+     * SINTETIZADOR DE SONIDO AMBIENTAL Y CAMPANA POMODORO (WEB AUDIO API)
+     */
+    let audioCtx = null;
+    let ambientNodes = null;
+    let currentAmbientType = 'off';
+    let currentAmbientVolume = 0.3;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playGentleChime(isLevelUp = false) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const notes = isLevelUp ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.75);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.8);
+        });
+      } catch (e) { /* Silenciar si el navegador bloquea audio sin interacción */ }
+    }
+
+    function stopAmbientSound() {
+      if (ambientNodes) {
+        try {
+          ambientNodes.source.stop();
+          ambientNodes.source.disconnect();
+          ambientNodes.gain.disconnect();
+        } catch (e) {}
+        ambientNodes = null;
+      }
+    }
+
+    function setAmbientSound(type) {
+      currentAmbientType = type;
+      stopAmbientSound();
+
+      document.querySelectorAll('.ambient-btn').forEach(btn => {
+        if (btn.dataset.sound === type) {
+          btn.className = 'ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-emerald-600 text-white border-emerald-500 transition-all';
+        } else {
+          btn.className = 'ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-slate-900 text-slate-400 border-slate-800 hover:text-white transition-all';
+        }
+      });
+
+      const statusEl = document.getElementById('ambient-sound-status');
+      if (type === 'off') {
+        statusEl.textContent = 'Apagado';
+        statusEl.className = 'text-[10px] font-semibold text-slate-400';
+        return;
+      }
+
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      // Generar buffer de ruido filtrado de 4 segundos en loop
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === 'brown') {
+          // Ruido café cálido
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 3.2;
+        } else if (type === 'rain') {
+          // Lluvia suave (ruido rosa filtrado)
+          output[i] = (lastOut + (0.08 * white)) / 1.08;
+          lastOut = output[i];
+          output[i] *= 1.8;
+        } else {
+          // Olas / aire modulados
+          const mod = 0.65 + 0.35 * Math.sin((i / ctx.sampleRate) * Math.PI * 0.5);
+          output[i] = ((lastOut + (0.04 * white)) / 1.04) * 2.4 * mod;
+          lastOut = output[i] / 2.4;
+        }
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = type === 'rain' ? 950 : (type === 'brown' ? 420 : 600);
+
+      const gain = ctx.createGain();
+      gain.gain.value = currentAmbientVolume * 0.45;
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(0);
+
+      ambientNodes = { source, filter, gain };
+      const labels = { rain: '🌧️ Lluvia activa', brown: '☕ Ruido café activo', waves: '🌊 Olas activas' };
+      statusEl.textContent = labels[type] || 'Activo';
+      statusEl.className = 'text-[10px] font-bold text-emerald-400';
+    }
+
+    function updateAmbientVolume(val) {
+      currentAmbientVolume = parseFloat(val);
+      if (ambientNodes && ambientNodes.gain) {
+        ambientNodes.gain.gain.value = currentAmbientVolume * 0.45;
+      }
+    }
+
+    /**
+     * UTILIDADES DE FECHA Y FORMATO
+     */
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getOffsetDateKey(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getWeekKey(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const date = new Date(Date.UTC(y, m - 1, d));
+      const dayNum = date.getUTCDay() || 7;
+      date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+      return `${date.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function formatHumanDate(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('es-MX', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function getCurrentTimeHHMM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatSecondsToHHMMSS(totalSecs) {
+      const s = Math.max(0, Math.floor(totalSecs));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatSecondsToMMSS(totalSecs) {
+      const s = Math.max(0, Math.floor(totalSecs));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    /**
+     * ESTRUCTURA POR DEFECTO DE UN DÍA
+     */
+    function createEmptyDay(dateKey) {
+      const skincare = {};
+      SKINCARE_ITEMS.forEach(item => skincare[item.id] = false);
+
+      const meals = {};
+      MEAL_ITEMS.forEach(item => meals[item.id] = false);
+
+      const exercises = {};
+      EXERCISE_LIST.forEach(ex => {
+        exercises[ex.id] = { sets: 0, maxReps: 0 };
+      });
+
+      return {
+        date: dateKey,
+        hardDayMode: false,
+        skincare,
+        prayer: {
+          done: false,
+          note: ''
+        },
+        meditation: {
+          goalMinutes: 10,
+          completedMinutes: 0,
+          done: false
+        },
+        waterLiters: 0,
+        sleep: {
+          startTime: '',
+          endTime: '',
+          totalHours: 0
+        },
+        nutrition: {
+          meals,
+          zeroJunkFood: false,
+          junkEntries: [] // { id, name, time, trigger }
+        },
+        focus: {
+          editingSeconds: 0,
+          studySeconds: 0,
+          pomodoroCycles: 0,
+          priorities: [
+            { text: '', done: false },
+            { text: '', done: false },
+            { text: '', done: false }
+          ]
+        },
+        workout: {
+          routine: 'Tren Superior / Empuje',
+          done: false,
+          exercises
+        },
+        mood: 7,
+        freeNote: ''
+      };
+    }
+
+    function getDayData(dateKey) {
+      if (!appState.days[dateKey]) {
+        appState.days[dateKey] = createEmptyDay(dateKey);
+      }
+      const base = createEmptyDay(dateKey);
+      const current = appState.days[dateKey];
+      appState.days[dateKey] = {
+        ...base,
+        ...current,
+        skincare: { ...base.skincare, ...(current.skincare || {}) },
+        prayer: { ...base.prayer, ...(current.prayer || {}) },
+        meditation: { ...base.meditation, ...(current.meditation || {}) },
+        sleep: { ...base.sleep, ...(current.sleep || {}) },
+        nutrition: {
+          ...base.nutrition,
+          ...(current.nutrition || {}),
+          meals: { ...base.nutrition.meals, ...((current.nutrition && current.nutrition.meals) || {}) },
+          junkEntries: (current.nutrition && current.nutrition.junkEntries) || []
+        },
+        focus: {
+          ...base.focus,
+          ...(current.focus || {}),
+          priorities: (current.focus && Array.isArray(current.focus.priorities) && current.focus.priorities.length === 3)
+            ? current.focus.priorities
+            : base.focus.priorities
+        },
+        workout: {
+          ...base.workout,
+          ...(current.workout || {}),
+          exercises: { ...base.workout.exercises, ...((current.workout && current.workout.exercises) || {}) }
+        }
+      };
+      return appState.days[dateKey];
+    }
+
+    /**
+     * CÁLCULO DE EXPERIENCIA (XP), NIVELES PROGRESIVOS Y RANGOS
+     */
+    function calculateDayXP(day) {
+      let xp = 0;
+      // Skincare: 5 XP por ítem (máx 50 XP)
+      const skinCount = SKINCARE_ITEMS.filter(i => day.skincare?.[i.id]).length;
+      xp += skinCount * 5;
+
+      // Oración: +30 XP
+      if (day.prayer?.done) xp += 30;
+
+      // Meditación: +25 XP si está hecha + 1 XP por minuto
+      if (day.meditation?.done) {
+        xp += 25 + (day.meditation.completedMinutes || day.meditation.goalMinutes || 0);
+      }
+
+      // Hidratación: hasta +30 XP
+      const goal = appState.settings.waterGoalLiters || 2.5;
+      xp += Math.round(Math.min(1, (day.waterLiters || 0) / goal) * 30);
+
+      // Sueño: +35 XP óptimo (7-8.5h), +15 XP si >=6h
+      const hrs = day.sleep?.totalHours || 0;
+      if (hrs >= 7.0 && hrs <= 8.5) xp += 35;
+      else if (hrs >= 6.0) xp += 15;
+
+      // Alimentación saludable: 10 XP por comida (máx 30) + 40 XP cero comida mala
+      const mealsCount = MEAL_ITEMS.filter(m => day.nutrition?.meals?.[m.id]).length;
+      xp += mealsCount * 10;
+      if (day.nutrition?.zeroJunkFood) xp += 40;
+
+      // Entrenamiento: +50 XP
+      if (day.workout?.done) xp += 50;
+
+      // Prioridades Top 3: +15 XP cada una
+      const prioDone = (day.focus?.priorities || []).filter(p => p.done && p.text.trim()).length;
+      xp += prioDone * 15;
+
+      // Enfoque (Editando + Estudiando): +15 XP por hora completa
+      const totalFocusHours = ((day.focus?.editingSeconds || 0) + (day.focus?.studySeconds || 0)) / 3600;
+      xp += Math.floor(totalFocusHours * 15);
+
+      return xp;
+    }
+
+    function getXpNeededForLevel(level) {
+      // Curva progresiva: Nivel 1->2 cuesta 150 XP; cada nivel exige ~32% más esfuerzo acumulado
+      return Math.round(150 * Math.pow(level, 1.32));
+    }
+
+    function calculateProgressionStats() {
+      let totalXP = 0;
+      Object.keys(appState.days).forEach(k => {
+        totalXP += calculateDayXP(appState.days[k]);
+      });
+
+      // +60 XP por cada revisión semanal completada
+      const reviewsCount = Object.keys(appState.weeklyReviews || {}).length;
+      totalXP += reviewsCount * 60;
+
+      // Calcular nivel actual y XP sobrante en este nivel
+      let level = 1;
+      let remainingXP = totalXP;
+      let neededForNext = getXpNeededForLevel(level);
+
+      while (remainingXP >= neededForNext) {
+        remainingXP -= neededForNext;
+        level++;
+        neededForNext = getXpNeededForLevel(level);
+      }
+
+      const rank = RANKS_CONFIG.find(r => level >= r.minLevel && level <= r.maxLevel) || RANKS_CONFIG[RANKS_CONFIG.length - 1];
+      const todayXP = calculateDayXP(getDayData(selectedDateKey));
+
+      return {
+        totalXP,
+        level,
+        currentLevelXP: remainingXP,
+        neededForNext,
+        pctToNext: Math.min(100, Math.round((remainingXP / neededForNext) * 100)),
+        rank,
+        todayXP
+      };
+    }
+
+    function updateProgressionUI(checkLevelUp = false) {
+      const stats = calculateProgressionStats();
+
+      // Notificar si subió de nivel
+      if (checkLevelUp && stats.level > (appState.lastKnownLevel || 1)) {
+        appState.lastKnownLevel = stats.level;
+        saveState();
+        playGentleChime(true);
+        showToast(`🎉 ¡SUBISTE A NIVEL ${stats.level}: ${stats.rank.title.toUpperCase()}!`);
+      } else if (!appState.lastKnownLevel || stats.level < appState.lastKnownLevel) {
+        appState.lastKnownLevel = stats.level;
+      }
+
+      // Header badge
+      document.getElementById('header-rank-badge').textContent = `Nivel ${stats.level} • ${stats.rank.title}`;
+
+      // Tarjeta de Nivel y Rango en pestaña Hoy
+      document.getElementById('rank-emblem-container').innerHTML = stats.rank.svg;
+      const lvlPill = document.getElementById('xp-level-pill');
+      lvlPill.textContent = `NIVEL ${stats.level}`;
+      lvlPill.className = `px-2.5 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider border ${stats.rank.bgClass} ${stats.rank.colorClass} ${stats.rank.borderClass}`;
+
+      document.getElementById('xp-rank-title').textContent = stats.rank.title;
+      document.getElementById('xp-rank-subtitle').textContent = stats.rank.subtitle;
+      document.getElementById('xp-today-earned').textContent = `+${stats.todayXP} XP este día`;
+      document.getElementById('xp-progress-numbers').textContent = `${stats.currentLevelXP} / ${stats.neededForNext} XP`;
+      document.getElementById('xp-progress-bar').style.width = `${stats.pctToNext}%`;
+      document.getElementById('xp-total-label').textContent = `Total acumulado: ${stats.totalXP.toLocaleString()} XP`;
+    }
+
+    function openRanksModal() {
+      const stats = calculateProgressionStats();
+      const list = document.getElementById('ranks-ladder-list');
+      list.innerHTML = RANKS_CONFIG.map(r => {
+        const isCurrent = stats.level >= r.minLevel && stats.level <= r.maxLevel;
+        const isUnlocked = stats.level >= r.minLevel;
+        const rangeLabel = r.maxLevel > 100 ? `Nivel ${r.minLevel}+` : `Nivel ${r.minLevel} – ${r.maxLevel}`;
+        const xpSample = getXpNeededForLevel(r.minLevel);
+
+        return `
+          <div class="p-3 rounded-xl border ${isCurrent ? 'border-emerald-400 bg-emerald-950/25' : (isUnlocked ? 'border-slate-700 bg-slate-950/70' : 'border-slate-800/80 bg-slate-950/40 opacity-65')} flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                ${r.svg}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold ${r.colorClass}">${r.title}</span>
+                  ${isCurrent ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">TU RANGO ACTUAL</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-400">${r.subtitle}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-bold text-white block">${rangeLabel}</span>
+              <span class="text-[10px] text-slate-400">~${xpSample} XP/niv</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('ranks-modal').classList.remove('hidden');
+    }
+
+    function closeRanksModal() {
+      document.getElementById('ranks-modal').classList.add('hidden');
+    }
+
+    /**
+     * PERSISTENCIA EN LOCALSTORAGE CON INDICADOR EN TIEMPO REAL
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateAutosaveIndicator();
+      } catch (e) {
+        console.error('Error guardando en localStorage:', e);
+        const badgeText = document.getElementById('autosave-status-text');
+        if (badgeText) badgeText.textContent = '⚠️ Error al guardar';
+      }
+    }
+
+    function updateAutosaveIndicator() {
+      const badgeText = document.getElementById('autosave-status-text');
+      const badge = document.getElementById('autosave-status-badge');
+      if (!badgeText || !badge) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-MX', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      badgeText.textContent = `Guardado • ${timeStr}`;
+      badge.classList.add('border-emerald-400', 'bg-emerald-500/20');
+      setTimeout(() => {
+        badge.classList.remove('border-emerald-400', 'bg-emerald-500/20');
+      }, 600);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            settings: {
+              ...appState.settings,
+              ...(parsed.settings || {}),
+              reminders: { ...appState.settings.reminders, ...((parsed.settings && parsed.settings.reminders) || {}) }
+            },
+            days: parsed.days || {},
+            physicalRecords: parsed.physicalRecords || [],
+            weeklyReviews: parsed.weeklyReviews || {},
+            activeTimers: { ...appState.activeTimers, ...(parsed.activeTimers || {}) }
+          };
+          recoverRunningTimers();
+        }
+      } catch (e) {
+        console.error('Error leyendo localStorage:', e);
+      }
+    }
+
+    function recoverRunningTimers() {
+      const now = Date.now();
+      ['editing', 'study'].forEach(type => {
+        const t = appState.activeTimers[type];
+        if (t && t.running && t.lastTick && t.dateKey) {
+          const elapsedSec = Math.floor((now - t.lastTick) / 1000);
+          if (elapsedSec > 0 && elapsedSec < 86400) {
+            const d = getDayData(t.dateKey);
+            if (type === 'editing') d.focus.editingSeconds += elapsedSec;
+            if (type === 'study') d.focus.studySeconds += elapsedSec;
+          }
+          t.lastTick = now;
+        }
+      });
+
+      const med = appState.activeTimers.meditation;
+      if (med && med.running && med.lastTick && med.dateKey) {
+        const elapsedSec = Math.floor((now - med.lastTick) / 1000);
+        if (elapsedSec > 0) {
+          med.remainingSeconds = Math.max(0, med.remainingSeconds - elapsedSec);
+          if (med.remainingSeconds === 0) {
+            med.running = false;
+            const d = getDayData(med.dateKey);
+            d.meditation.done = true;
+            d.meditation.completedMinutes = Math.max(d.meditation.completedMinutes, d.meditation.goalMinutes);
+          }
+        }
+        med.lastTick = now;
+      }
+    }
+
+    /**
+     * NOTIFICACIONES TOAST (SIN ALERT NI CONFIRM)
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-[-8px]');
+      }, 2500);
+    }
+
+    /**
+     * CÁLCULO DE PROGRESO DIARIO (SOPORTA MODO DÍA DIFÍCIL) Y RACHA CON ESCUDO
+     */
+    function calculateDayProgress(day) {
+      let points = 0;
+      const maxPoints = 18;
+      const isHardDay = !!day.hardDayMode;
+
+      // 1. Skincare e Higiene (5 pts)
+      if (isHardDay) {
+        const essentialItems = SKINCARE_ITEMS.filter(i => i.essential);
+        const essentialDone = essentialItems.filter(i => day.skincare[i.id]).length;
+        points += (essentialDone / essentialItems.length) * 5;
+      } else {
+        const skinDoneCount = SKINCARE_ITEMS.filter(i => day.skincare[i.id]).length;
+        points += (skinDoneCount / SKINCARE_ITEMS.length) * 5;
+      }
+
+      // 2. Oración (2 pts)
+      if (day.prayer.done) points += 2;
+
+      // 3. Meditación (2 pts)
+      if (day.meditation.done) points += 2;
+
+      // 4. Hidratación (2 pts; en Modo Día Difícil la meta mínima es 60% de la meta normal)
+      const baseGoal = appState.settings.waterGoalLiters || 2.5;
+      const effectiveGoal = isHardDay ? baseGoal * 0.6 : baseGoal;
+      const waterRatio = Math.min(1, (day.waterLiters || 0) / effectiveGoal);
+      points += waterRatio * 2;
+
+      // 5. Sueño (2 pts)
+      if (day.sleep.totalHours >= 6.5) points += 2;
+      else if (day.sleep.totalHours > 0) points += 1;
+
+      // 6. Alimentación (3 comidas = 1.5 pts + cero comida mala = 1.5 pts)
+      const mealsDone = MEAL_ITEMS.filter(m => day.nutrition.meals[m.id]).length;
+      points += (mealsDone / MEAL_ITEMS.length) * 1.5;
+      if (day.nutrition.zeroJunkFood) points += 1.5;
+
+      // 7. Entrenamiento (2 pts)
+      if (day.workout.done) points += 2;
+
+      return Math.min(100, Math.round((points / maxPoints) * 100));
+    }
+
+    function calculateCurrentStreakWithShield() {
+      let streak = 0;
+      let shieldUsed = false;
+      const todayKey = getTodayKey();
+      const todayData = appState.days[todayKey];
+      const todayPct = todayData ? calculateDayProgress(todayData) : 0;
+
+      let offset = todayPct >= 75 ? 0 : -1;
+
+      while (true) {
+        const key = getOffsetDateKey(offset);
+        const d = appState.days[key];
+        if (!d) break;
+        const pct = calculateDayProgress(d);
+        if (pct >= 75) {
+          streak++;
+          offset--;
+        } else if (!shieldUsed && streak >= 7) {
+          // Escudo de racha: protege 1 único día fallido si llevas >=7 días seguidos (nunca 2 seguidos)
+          const prevKey = getOffsetDateKey(offset - 1);
+          const prevD = appState.days[prevKey];
+          if (prevD && calculateDayProgress(prevD) >= 75) {
+            shieldUsed = true;
+            offset--;
+          } else {
+            break;
+          }
+        } else {
+          break;
+        }
+      }
+      return { streak, hasShield: streak >= 7 && !shieldUsed };
+    }
+
+    /**
+     * NAVEGACIÓN ENTRE PESTAÑAS
+     */
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-desk-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+        btn.classList.add('text-slate-400', 'hover:text-white');
+      });
+      const activeDesk = document.getElementById(`nav-desk-${tabName}`);
+      if (activeDesk) {
+        activeDesk.classList.add('bg-emerald-600', 'text-white', 'shadow');
+        activeDesk.classList.remove('text-slate-400', 'hover:text-white');
+      }
+
+      document.querySelectorAll('.nav-mob-btn').forEach(btn => {
+        btn.classList.remove('text-emerald-400', 'bg-emerald-500/10');
+        btn.classList.add('text-slate-400');
+      });
+      const activeMob = document.getElementById(`nav-mob-${tabName}`);
+      if (activeMob) {
+        activeMob.classList.add('text-emerald-400', 'bg-emerald-500/10');
+        activeMob.classList.remove('text-slate-400');
+      }
+
+      if (tabName === 'hoy') renderHoyTab();
+      if (tabName === 'graficas') renderChartsTab();
+      if (tabName === 'fisico') renderFisicoTab();
+      if (tabName === 'historial') renderHistoryTab();
+    }
+
+    /**
+     * SELECTOR DE FECHA EN PESTAÑA "HOY"
+     */
+    function selectQuickDate(offsetDays) {
+      selectedDateKey = getOffsetDateKey(offsetDays);
+      renderHoyTab();
+    }
+
+    function selectCustomDate(dateStr) {
+      if (!dateStr) return;
+      selectedDateKey = dateStr;
+      renderHoyTab();
+    }
+
+    /**
+     * RENDERIZADO COMPLETO DE LA PESTAÑA 1: "HOY"
+     */
+    function renderHoyTab(checkLevelUp = false) {
+      const day = getDayData(selectedDateKey);
+      const todayKey = getTodayKey();
+      const yesterdayKey = getOffsetDateKey(-1);
+
+      // Etiqueta relativa y fecha humana
+      const relLabel = document.getElementById('date-relative-label');
+      if (selectedDateKey === todayKey) relLabel.textContent = 'Hoy';
+      else if (selectedDateKey === yesterdayKey) relLabel.textContent = 'Ayer';
+      else relLabel.textContent = 'Registro histórico';
+
+      document.getElementById('date-formatted-title').textContent = formatHumanDate(selectedDateKey);
+      document.getElementById('date-picker-input').value = selectedDateKey;
+
+      // Botones Ayer / Hoy
+      const btnYesterday = document.getElementById('btn-date-yesterday');
+      const btnToday = document.getElementById('btn-date-today');
+      btnYesterday.className = selectedDateKey === yesterdayKey
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white border border-emerald-500 transition-all'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all';
+      btnToday.className = selectedDateKey === todayKey
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white border border-emerald-500 transition-all'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all';
+
+      // Regla "Nunca fallar 2 días seguidos": verificar si ayer falló y hoy sigue <75%
+      const neverMissBanner = document.getElementById('never-miss-twice-banner');
+      if (selectedDateKey === todayKey && appState.days[yesterdayKey]) {
+        const yestPct = calculateDayProgress(appState.days[yesterdayKey]);
+        const todayPct = calculateDayProgress(day);
+        if (yestPct < 75 && todayPct < 75) {
+          neverMissBanner.classList.remove('hidden');
+        } else {
+          neverMissBanner.classList.add('hidden');
+        }
+      } else {
+        neverMissBanner.classList.add('hidden');
+      }
+
+      // Modo Día Difícil UI
+      const btnHard = document.getElementById('btn-hard-day-mode');
+      const hardInfo = document.getElementById('hard-day-active-info');
+      if (day.hardDayMode) {
+        btnHard.innerHTML = '<span>🛡️ Modo Día Difícil: ACTIVO</span>';
+        btnHard.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-extrabold border bg-amber-500/20 text-amber-300 border-amber-500/50 transition-all';
+        hardInfo.classList.remove('hidden');
+      } else {
+        btnHard.innerHTML = '<span>🛡️ Modo Día Difícil: OFF</span>';
+        btnHard.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 transition-all';
+        hardInfo.classList.add('hidden');
+      }
+
+      // Indicador de Revisión Semanal pendiente (domingo o sin revisar esta semana)
+      const weekKey = getWeekKey(selectedDateKey);
+      const isSunday = new Date().getDay() === 0;
+      const reviewDot = document.getElementById('weekly-review-dot');
+      if (!appState.weeklyReviews[weekKey] && (isSunday || Object.keys(appState.days).length >= 5)) {
+        reviewDot.classList.remove('hidden');
+      } else {
+        reviewDot.classList.add('hidden');
+      }
+
+      // Actualizar Nivel, XP, Progreso y Racha
+      updateProgressionUI(checkLevelUp);
+      updateProgressAndStreakUI();
+
+      // Renderizar cada sección
+      renderSkincareList(day);
+      renderSpiritualitySection(day);
+      renderHydrationSection(day);
+      renderSleepSection(day);
+      renderNutritionSection(day);
+      renderPrioritiesAndFocusSection(day);
+      renderWorkoutAndMoodSection(day);
+    }
+
+    function toggleHardDayMode() {
+      const day = getDayData(selectedDateKey);
+      day.hardDayMode = !day.hardDayMode;
+      if (day.hardDayMode && day.meditation.goalMinutes > 2 && !day.meditation.done) {
+        setMeditationGoal(2);
+      }
+      saveState();
+      renderHoyTab(true);
+      showToast(day.hardDayMode ? '🛡️ Modo Día Difícil activado (metas mínimas viables)' : 'Modo estándar restaurado');
+    }
+
+    function updateProgressAndStreakUI() {
+      const day = getDayData(selectedDateKey);
+      const pct = calculateDayProgress(day);
+      const { streak, hasShield } = calculateCurrentStreakWithShield();
+
+      document.getElementById('daily-progress-text').textContent = `${pct}%`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
+      document.getElementById('streak-counter').textContent = streak;
+
+      const shieldBadge = document.getElementById('streak-shield-badge');
+      if (hasShield) shieldBadge.classList.remove('hidden');
+      else shieldBadge.classList.add('hidden');
+
+      const sub = document.getElementById('daily-progress-subtext');
+      if (pct >= 75) {
+        sub.textContent = '🔥 ¡Meta del día superada (≥75%)! Racha asegurada.';
+        sub.className = 'text-[11px] font-semibold text-emerald-400';
+      } else {
+        sub.textContent = `Te falta ${75 - pct}% para alcanzar el mínimo de racha (75%).`;
+        sub.className = 'text-[11px] text-slate-400';
+      }
+    }
+
+    /**
+     * SECCIÓN 2: SKINCARE E HIGIENE
+     */
+    function renderSkincareList(day) {
+      const container = document.getElementById('skincare-list-container');
+      let doneCount = 0;
+
+      container.innerHTML = SKINCARE_ITEMS.map(item => {
+        const isDone = !!day.skincare[item.id];
+        if (isDone) doneCount++;
+
+        const badgeClass = isDone
+          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+          : 'bg-rose-500/10 text-rose-300/80 border-rose-500/25';
+
+        const cardBorder = isDone
+          ? 'border-emerald-500/40 bg-emerald-950/15'
+          : (day.hardDayMode && item.essential ? 'border-amber-500/40 bg-amber-950/10' : 'border-slate-800 bg-slate-950/60 hover:border-slate-700');
+
+        const essentialTag = (day.hardDayMode && item.essential)
+          ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">Esencial</span>`
+          : '';
+
+        const guideBtn = item.hasGuide
+          ? `<button type="button" onclick="event.stopPropagation(); toggleMassageGuide();" class="w-6 h-6 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold flex items-center justify-center shrink-0" title="Ver guía rápida">?</button>`
+          : '';
+
+        return `
+          <div onclick="toggleSkincareItem('${item.id}')" class="cursor-pointer select-none p-3 rounded-xl border ${cardBorder} flex items-center justify-between gap-2 transition-all">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base shrink-0">${item.icon}</span>
+              <span class="text-xs font-semibold ${isDone ? 'text-white' : 'text-slate-300'} truncate">${item.label}</span>
+              ${essentialTag}
+              ${guideBtn}
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeClass} shrink-0">
+              ${isDone ? 'Hecho' : 'No hecho'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('skincare-summary-badge').textContent = `${doneCount}/${SKINCARE_ITEMS.length} Hechos`;
+    }
+
+    function toggleSkincareItem(id) {
+      const day = getDayData(selectedDateKey);
+      day.skincare[id] = !day.skincare[id];
+      saveState();
+      renderSkincareList(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+    }
+
+    function toggleMassageGuide() {
+      document.getElementById('facial-massage-guide').classList.toggle('hidden');
+    }
+
+    /**
+     * SECCIÓN 3: ORACIÓN Y MEDITACIÓN
+     */
+    function renderSpiritualitySection(day) {
+      const btnPrayer = document.getElementById('btn-prayer-status');
+      if (day.prayer.done) {
+        btnPrayer.textContent = 'Hecho';
+        btnPrayer.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40 transition-all shrink-0';
+      } else {
+        btnPrayer.textContent = 'No hecho';
+        btnPrayer.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-300 border-rose-500/30 transition-all shrink-0';
+      }
+      document.getElementById('prayer-note-input').value = day.prayer.note || '';
+
+      const badgeMed = document.getElementById('badge-meditation-status');
+      if (day.meditation.done) {
+        const mins = day.meditation.completedMinutes || day.meditation.goalMinutes;
+        badgeMed.textContent = `Hecho (${mins} min)`;
+        badgeMed.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shrink-0';
+      } else {
+        badgeMed.textContent = 'No hecho';
+        badgeMed.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-300 border-rose-500/30 shrink-0';
+      }
+
+      document.querySelectorAll('.med-goal-btn').forEach(btn => {
+        const m = Number(btn.dataset.min);
+        if (m === day.meditation.goalMinutes) {
+          btn.className = 'med-goal-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white';
+        } else {
+          btn.className = 'med-goal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white';
+        }
+      });
+
+      const medTimer = appState.activeTimers.meditation;
+      if (medTimer.dateKey !== selectedDateKey && !medTimer.running) {
+        medTimer.remainingSeconds = day.meditation.goalMinutes * 60;
+        medTimer.dateKey = selectedDateKey;
+      }
+      document.getElementById('meditation-timer-display').textContent = formatSecondsToMMSS(medTimer.remainingSeconds);
+
+      const btnToggle = document.getElementById('btn-meditation-toggle');
+      if (medTimer.running && medTimer.dateKey === selectedDateKey) {
+        btnToggle.textContent = 'Pausar';
+        btnToggle.className = 'px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition-all';
+      } else {
+        btnToggle.textContent = 'Iniciar';
+        btnToggle.className = 'px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all';
+      }
+    }
+
+    function togglePrayer() {
+      const day = getDayData(selectedDateKey);
+      day.prayer.done = !day.prayer.done;
+      saveState();
+      renderSpiritualitySection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+      if (day.prayer.done) showToast('🙏 Oración completada (+30 XP)');
+    }
+
+    function updatePrayerNote(val) {
+      const day = getDayData(selectedDateKey);
+      day.prayer.note = val;
+      saveState();
+    }
+
+    function setMeditationGoal(minutes) {
+      const day = getDayData(selectedDateKey);
+      day.meditation.goalMinutes = minutes;
+      const medTimer = appState.activeTimers.meditation;
+      medTimer.running = false;
+      medTimer.dateKey = selectedDateKey;
+      medTimer.remainingSeconds = minutes * 60;
+      saveState();
+      renderSpiritualitySection(day);
+    }
+
+    function toggleMeditationTimer() {
+      const day = getDayData(selectedDateKey);
+      const medTimer = appState.activeTimers.meditation;
+
+      if (medTimer.running && medTimer.dateKey === selectedDateKey) {
+        medTimer.running = false;
+        medTimer.lastTick = null;
+      } else {
+        if (medTimer.dateKey !== selectedDateKey || medTimer.remainingSeconds <= 0) {
+          medTimer.remainingSeconds = day.meditation.goalMinutes * 60;
+        }
+        medTimer.dateKey = selectedDateKey;
+        medTimer.running = true;
+        medTimer.lastTick = Date.now();
+      }
+      saveState();
+      renderSpiritualitySection(day);
+    }
+
+    function resetMeditationTimer() {
+      const day = getDayData(selectedDateKey);
+      const medTimer = appState.activeTimers.meditation;
+      medTimer.running = false;
+      medTimer.lastTick = null;
+      medTimer.dateKey = selectedDateKey;
+      medTimer.remainingSeconds = day.meditation.goalMinutes * 60;
+      saveState();
+      renderSpiritualitySection(day);
+    }
+
+    function completeMeditationManual() {
+      const day = getDayData(selectedDateKey);
+      const medTimer = appState.activeTimers.meditation;
+      medTimer.running = false;
+      medTimer.lastTick = null;
+      day.meditation.done = !day.meditation.done;
+      day.meditation.completedMinutes = day.meditation.done ? day.meditation.goalMinutes : 0;
+      saveState();
+      renderSpiritualitySection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+      if (day.meditation.done) showToast(`🧘 Meditación completada (+${25 + day.meditation.goalMinutes} XP)`);
+    }
+
+    /**
+     * SECCIÓN 4: HIDRATACIÓN DIARIA
+     */
+    function renderHydrationSection(day) {
+      const baseGoal = appState.settings.waterGoalLiters || 2.5;
+      const goal = day.hardDayMode ? Math.round(baseGoal * 0.6 * 100) / 100 : baseGoal;
+      const current = Number(day.waterLiters || 0);
+      const pct = Math.min(100, Math.round((current / goal) * 100));
+
+      document.getElementById('water-current-display').textContent = current.toFixed(2);
+      document.getElementById('water-goal-display').textContent = goal.toFixed(2);
+      document.getElementById('water-progress-bar').style.width = `${pct}%`;
+
+      const badge = document.getElementById('water-status-badge');
+      if (current >= goal) {
+        badge.textContent = 'Hecho';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+      } else {
+        badge.textContent = `No hecho (${pct}%)`;
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 text-slate-300 border-slate-700';
+      }
+    }
+
+    function adjustWater(deltaLiters) {
+      const day = getDayData(selectedDateKey);
+      day.waterLiters = Math.max(0, Math.round(((day.waterLiters || 0) + deltaLiters) * 100) / 100);
+      saveState();
+      renderHydrationSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+    }
+
+    function editWaterGoal() {
+      openPromptModal(
+        'Meta Diaria de Agua (Litros)',
+        'Ingresa tu meta diaria de hidratación en litros (ejemplo: 2.5 o 3.0):',
+        appState.settings.waterGoalLiters,
+        (val) => {
+          const num = parseFloat(val);
+          if (!isNaN(num) && num >= 0.5 && num <= 10) {
+            appState.settings.waterGoalLiters = num;
+            saveState();
+            renderHydrationSection(getDayData(selectedDateKey));
+            updateProgressAndStreakUI();
+            updateProgressionUI(true);
+            showToast(`💧 Meta de agua actualizada a ${num.toFixed(2)} L`);
+          }
+        }
+      );
+    }
+
+    /**
+     * SECCIÓN 5: REGISTRO DE SUEÑO (CON CRUCE DE MEDIANOCHE)
+     */
+    function calculateSleepDuration(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const [sh, sm] = startStr.split(':').map(Number);
+      const [eh, em] = endStr.split(':').map(Number);
+      let startMins = sh * 60 + sm;
+      let endMins = eh * 60 + em;
+
+      if (endMins <= startMins) {
+        endMins += 24 * 60;
+      }
+      const diffHours = (endMins - startMins) / 60;
+      return Math.round(diffHours * 10) / 10;
+    }
+
+    function updateSleepTimes() {
+      const day = getDayData(selectedDateKey);
+      const startVal = document.getElementById('sleep-start-input').value;
+      const endVal = document.getElementById('sleep-end-input').value;
+
+      day.sleep.startTime = startVal;
+      day.sleep.endTime = endVal;
+      day.sleep.totalHours = calculateSleepDuration(startVal, endVal);
+
+      saveState();
+      renderSleepSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+    }
+
+    function renderSleepSection(day) {
+      document.getElementById('sleep-start-input').value = day.sleep.startTime || '';
+      document.getElementById('sleep-end-input').value = day.sleep.endTime || '';
+
+      const hrs = day.sleep.totalHours || 0;
+      const totalEl = document.getElementById('sleep-total-display');
+      const feedbackEl = document.getElementById('sleep-feedback-text');
+      const badgeEl = document.getElementById('sleep-status-badge');
+
+      if (hrs > 0) {
+        totalEl.textContent = `${hrs.toFixed(1)} hrs`;
+        if (hrs >= 7.0 && hrs <= 8.5) {
+          badgeEl.textContent = 'Hecho (Óptimo)';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+          feedbackEl.textContent = '✅ Descanso ideal (+35 XP)';
+          feedbackEl.className = 'text-xs font-bold text-emerald-400 text-right';
+        } else if (hrs > 8.5) {
+          badgeEl.textContent = 'Hecho (+8.5h)';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+          feedbackEl.textContent = '🛌 Sueño extendido';
+          feedbackEl.className = 'text-xs font-semibold text-cyan-400 text-right';
+        } else {
+          badgeEl.textContent = 'No hecho (<7h)';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-rose-500/15 text-rose-300 border-rose-500/30';
+          feedbackEl.textContent = '⚠️ Faltó descanso';
+          feedbackEl.className = 'text-xs font-semibold text-amber-400 text-right';
+        }
+      } else {
+        totalEl.textContent = '-- hrs';
+        badgeEl.textContent = 'No hecho';
+        badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 text-slate-400 border-slate-700';
+        feedbackEl.textContent = 'Registra tus horas';
+        feedbackEl.className = 'text-xs font-semibold text-slate-400 text-right';
+      }
+    }
+
+    /**
+     * SECCIÓN 6: ALIMENTACIÓN Y BITÁCORA DE COMIDA MALA CON DISPARADORES
+     */
+    function selectJunkTrigger(triggerName) {
+      selectedJunkTrigger = triggerName;
+      document.querySelectorAll('.junk-trigger-btn').forEach(btn => {
+        if (btn.dataset.trigger === triggerName) {
+          btn.className = 'junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border bg-rose-600/25 text-rose-200 border-rose-500/60 transition-all';
+        } else {
+          btn.className = 'junk-trigger-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 transition-all';
+        }
+      });
+    }
+
+    function renderNutritionSection(day) {
+      const mealsContainer = document.getElementById('meals-list-container');
+      mealsContainer.innerHTML = MEAL_ITEMS.map(meal => {
+        const isDone = !!day.nutrition.meals[meal.id];
+        const badgeClass = isDone
+          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+          : 'bg-rose-500/10 text-rose-300/80 border-rose-500/25';
+        const cardClass = isDone
+          ? 'border-emerald-500/40 bg-emerald-950/15'
+          : 'border-slate-800 bg-slate-950/60 hover:border-slate-700';
+
+        return `
+          <div onclick="toggleHealthyMeal('${meal.id}')" class="cursor-pointer select-none p-3 rounded-xl border ${cardClass} flex items-center justify-between gap-2 transition-all">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base">${meal.icon}</span>
+              <span class="text-xs font-semibold ${isDone ? 'text-white' : 'text-slate-300'} truncate">${meal.label}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeClass} shrink-0">
+              ${isDone ? 'Hecho' : 'No hecho'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const btnZero = document.getElementById('btn-zero-junk');
+      if (day.nutrition.zeroJunkFood) {
+        btnZero.textContent = 'Hecho';
+        btnZero.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40 transition-all self-start sm:self-center shrink-0';
+      } else {
+        btnZero.textContent = 'No hecho';
+        btnZero.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-300 border-rose-500/30 transition-all self-start sm:self-center shrink-0';
+      }
+
+      selectJunkTrigger(selectedJunkTrigger);
+
+      const timeInput = document.getElementById('junk-food-time');
+      if (!timeInput.value) timeInput.value = getCurrentTimeHHMM();
+
+      const junkList = document.getElementById('junk-food-list');
+      const entries = day.nutrition.junkEntries || [];
+      if (entries.length === 0) {
+        junkList.innerHTML = `<p class="text-[11px] text-slate-500 italic">Sin registros de comida chatarra hoy.</p>`;
+      } else {
+        junkList.innerHTML = entries.map(entry => `
+          <div class="flex items-center justify-between bg-rose-950/25 border border-rose-500/25 rounded-lg px-3 py-2 text-xs gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <span class="text-rose-400">🍔</span>
+              <span class="font-semibold text-rose-100 truncate">${escapeHTML(entry.name)}</span>
+              <span class="text-[11px] text-rose-300/80 font-mono">• ${entry.time}</span>
+              ${entry.trigger ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-500/30">${escapeHTML(entry.trigger)}</span>` : ''}
+            </div>
+            <button onclick="removeJunkFoodEntry('${entry.id}')" class="text-slate-400 hover:text-rose-400 font-bold px-1.5 shrink-0" title="Eliminar">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleHealthyMeal(id) {
+      const day = getDayData(selectedDateKey);
+      day.nutrition.meals[id] = !day.nutrition.meals[id];
+      saveState();
+      renderNutritionSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+    }
+
+    function toggleZeroJunkFood() {
+      const day = getDayData(selectedDateKey);
+      day.nutrition.zeroJunkFood = !day.nutrition.zeroJunkFood;
+      saveState();
+      renderNutritionSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+      if (day.nutrition.zeroJunkFood) showToast('🥗 ¡Cero comida mala hoy! (+40 XP)');
+    }
+
+    function addJunkFoodEntry() {
+      const nameInput = document.getElementById('junk-food-name');
+      const timeInput = document.getElementById('junk-food-time');
+      const name = nameInput.value.trim();
+      const time = timeInput.value || getCurrentTimeHHMM();
+
+      if (!name) {
+        showToast('Escribe qué comida mala consumiste');
+        return;
+      }
+
+      const day = getDayData(selectedDateKey);
+      day.nutrition.junkEntries.push({
+        id: Date.now().toString(),
+        name,
+        time,
+        trigger: selectedJunkTrigger
+      });
+      day.nutrition.zeroJunkFood = false;
+
+      nameInput.value = '';
+      saveState();
+      renderNutritionSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+      showToast(`Registro guardado (${selectedJunkTrigger})`);
+    }
+
+    function removeJunkFoodEntry(entryId) {
+      const day = getDayData(selectedDateKey);
+      day.nutrition.junkEntries = day.nutrition.junkEntries.filter(e => e.id !== entryId);
+      saveState();
+      renderNutritionSection(day);
+      updateProgressAndStreakUI();
+    }
+
+    /**
+     * SECCIÓN 7: TOP 3 PRIORIDADES, POMODORO Y CRONÓMETROS DE ENFOQUE
+     */
+    function renderPrioritiesAndFocusSection(day) {
+      // Top 3 Prioridades
+      const prioContainer = document.getElementById('top-priorities-container');
+      const priorities = day.focus.priorities || [];
+      let donePrioCount = 0;
+
+      prioContainer.innerHTML = priorities.map((p, idx) => {
+        if (p.done && p.text.trim()) donePrioCount++;
+        return `
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-extrabold text-amber-400 flex items-center justify-center shrink-0">${idx + 1}</span>
+            <input type="text" value="${escapeHTML(p.text)}" oninput="updatePriorityText(${idx}, this.value)" placeholder="Prioridad clave #${idx + 1} del día..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border ${p.done ? 'border-emerald-500/40 text-slate-400 line-through' : 'border-slate-800 text-white'} text-xs placeholder-slate-600 focus:outline-none focus:border-amber-500" />
+            <button onclick="togglePriorityDone(${idx})" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border shrink-0 transition-all ${p.done ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'}">
+              ${p.done ? 'Hecho' : 'No hecho'}
+            </button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('priorities-summary-badge').textContent = `${donePrioCount}/3 completadas`;
+
+      // Modo Pomodoro y Sonido Ambiental
+      const pomo = appState.activeTimers.pomodoro;
+      document.getElementById('pomodoro-cycles-badge').textContent = `Ciclos hoy: ${day.focus.pomodoroCycles || 0}`;
+
+      document.querySelectorAll('.focus-mode-btn').forEach(btn => {
+        if (btn.dataset.fmode === pomo.mode) {
+          btn.className = 'focus-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-amber-500 text-slate-950 border-amber-400 transition-all';
+        } else {
+          btn.className = 'focus-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-slate-900 text-slate-400 border-slate-800 hover:text-white transition-all';
+        }
+      });
+
+      const pomoPanel = document.getElementById('pomodoro-active-panel');
+      if (pomo.mode === 'free') {
+        pomoPanel.classList.add('hidden');
+      } else {
+        pomoPanel.classList.remove('hidden');
+        const phaseEl = document.getElementById('pomodoro-phase-label');
+        if (pomo.phase === 'work') {
+          phaseEl.textContent = '🎯 SESIÓN DE ENFOQUE';
+          phaseEl.className = 'text-[10px] font-black uppercase tracking-wider text-amber-400 block';
+        } else {
+          phaseEl.textContent = '☕ DESCANSO RECUPERADOR';
+          phaseEl.className = 'text-[10px] font-black uppercase tracking-wider text-sky-400 block';
+        }
+        document.getElementById('pomodoro-countdown-display').textContent = formatSecondsToMMSS(pomo.remainingSeconds);
+        document.getElementById('pomodoro-target-select').value = pomo.target || 'editing';
+
+        const btnPomoToggle = document.getElementById('btn-pomodoro-toggle');
+        if (pomo.running && pomo.dateKey === selectedDateKey) {
+          btnPomoToggle.textContent = '⏸ Pausar';
+          btnPomoToggle.className = 'px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold';
+        } else {
+          btnPomoToggle.textContent = '▶ Iniciar';
+          btnPomoToggle.className = 'px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold';
+        }
+      }
+
+      // Actualizar estado visual botones sonido ambiental
+      document.querySelectorAll('.ambient-btn').forEach(btn => {
+        if (btn.dataset.sound === currentAmbientType) {
+          btn.className = 'ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-emerald-600 text-white border-emerald-500 transition-all';
+        } else {
+          btn.className = 'ambient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-slate-900 text-slate-400 border-slate-800 hover:text-white transition-all';
+        }
+      });
+
+      // Cronómetros libres Editing & Study
+      renderFocusTimersOnly(day);
+    }
+
+    function renderFocusTimersOnly(day) {
+      const editSecs = day.focus.editingSeconds || 0;
+      document.getElementById('timer-editing-display').textContent = formatSecondsToHHMMSS(editSecs);
+      const editMins = Math.round(editSecs / 60);
+      const badgeEdit = document.getElementById('badge-editing-status');
+      badgeEdit.textContent = editMins >= 60 ? `${(editSecs / 3600).toFixed(1)} hrs` : `${editMins} min`;
+      badgeEdit.className = editSecs > 0
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 text-slate-400 border-slate-700';
+
+      const btnEdit = document.getElementById('btn-timer-editing');
+      const tEdit = appState.activeTimers.editing;
+      if (tEdit.running && tEdit.dateKey === selectedDateKey) {
+        btnEdit.textContent = '⏸ Pausar';
+        btnEdit.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition-all';
+      } else {
+        btnEdit.textContent = '▶ Iniciar';
+        btnEdit.className = 'px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition-all';
+      }
+
+      const studySecs = day.focus.studySeconds || 0;
+      document.getElementById('timer-study-display').textContent = formatSecondsToHHMMSS(studySecs);
+      const studyMins = Math.round(studySecs / 60);
+      const badgeStudy = document.getElementById('badge-study-status');
+      badgeStudy.textContent = studyMins >= 60 ? `${(studySecs / 3600).toFixed(1)} hrs` : `${studyMins} min`;
+      badgeStudy.className = studySecs > 0
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 text-slate-400 border-slate-700';
+
+      const btnStudy = document.getElementById('btn-timer-study');
+      const tStudy = appState.activeTimers.study;
+      if (tStudy.running && tStudy.dateKey === selectedDateKey) {
+        btnStudy.textContent = '⏸ Pausar';
+        btnStudy.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition-all';
+      } else {
+        btnStudy.textContent = '▶ Iniciar';
+        btnStudy.className = 'px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition-all';
+      }
+    }
+
+    function updatePriorityText(idx, val) {
+      const day = getDayData(selectedDateKey);
+      day.focus.priorities[idx].text = val;
+      saveState();
+      updateProgressionUI(true);
+    }
+
+    function togglePriorityDone(idx) {
+      const day = getDayData(selectedDateKey);
+      day.focus.priorities[idx].done = !day.focus.priorities[idx].done;
+      saveState();
+      renderPrioritiesAndFocusSection(day);
+      updateProgressionUI(true);
+      if (day.focus.priorities[idx].done && day.focus.priorities[idx].text.trim()) {
+        showToast('🎯 Prioridad completada (+15 XP)');
+      }
+    }
+
+    function setFocusMode(mode) {
+      const pomo = appState.activeTimers.pomodoro;
+      pomo.mode = mode;
+      pomo.running = false;
+      pomo.phase = 'work';
+      pomo.dateKey = selectedDateKey;
+      pomo.remainingSeconds = mode === 'pomo50' ? 50 * 60 : 25 * 60;
+      saveState();
+      renderPrioritiesAndFocusSection(getDayData(selectedDateKey));
+    }
+
+    function setPomodoroTarget(target) {
+      appState.activeTimers.pomodoro.target = target;
+      saveState();
+    }
+
+    function togglePomodoroTimer() {
+      getAudioContext();
+      const pomo = appState.activeTimers.pomodoro;
+      if (pomo.running && pomo.dateKey === selectedDateKey) {
+        pomo.running = false;
+        pomo.lastTick = null;
+      } else {
+        // Pausar cronómetros libres para evitar doble conteo
+        appState.activeTimers.editing.running = false;
+        appState.activeTimers.study.running = false;
+        pomo.running = true;
+        pomo.dateKey = selectedDateKey;
+        pomo.lastTick = Date.now();
+      }
+      saveState();
+      renderPrioritiesAndFocusSection(getDayData(selectedDateKey));
+    }
+
+    function resetPomodoroTimer() {
+      const pomo = appState.activeTimers.pomodoro;
+      pomo.running = false;
+      pomo.phase = 'work';
+      pomo.remainingSeconds = pomo.mode === 'pomo50' ? 50 * 60 : 25 * 60;
+      saveState();
+      renderPrioritiesAndFocusSection(getDayData(selectedDateKey));
+    }
+
+    function toggleFocusTimer(type) {
+      const timer = appState.activeTimers[type];
+      if (timer.running && timer.dateKey === selectedDateKey) {
+        timer.running = false;
+        timer.lastTick = null;
+      } else {
+        const otherType = type === 'editing' ? 'study' : 'editing';
+        appState.activeTimers[otherType].running = false;
+        appState.activeTimers[otherType].lastTick = null;
+        appState.activeTimers.pomodoro.running = false;
+
+        timer.running = true;
+        timer.dateKey = selectedDateKey;
+        timer.lastTick = Date.now();
+      }
+      saveState();
+      renderFocusTimersOnly(getDayData(selectedDateKey));
+    }
+
+    function setManualFocusTime(type) {
+      const hrsId = type === 'editing' ? 'manual-edit-hrs' : 'manual-study-hrs';
+      const minsId = type === 'editing' ? 'manual-edit-mins' : 'manual-study-mins';
+
+      const h = Math.max(0, parseInt(document.getElementById(hrsId).value || '0', 10));
+      const m = Math.max(0, parseInt(document.getElementById(minsId).value || '0', 10));
+      const totalSeconds = h * 3600 + m * 60;
+
+      const day = getDayData(selectedDateKey);
+      if (type === 'editing') day.focus.editingSeconds = totalSeconds;
+      if (type === 'study') day.focus.studySeconds = totalSeconds;
+
+      document.getElementById(hrsId).value = '';
+      document.getElementById(minsId).value = '';
+      saveState();
+      renderFocusTimersOnly(day);
+      updateProgressionUI(true);
+      showToast('Tiempo actualizado manualmente');
+    }
+
+    /**
+     * SECCIÓN 8: ENTRENAMIENTO EN CASA, RÉCORDS Y ÁNIMO
+     */
+    function getPreviousExerciseRecord(exerciseId, excludeDateKey) {
+      let maxVal = 0;
+      Object.keys(appState.days).forEach(dKey => {
+        if (dKey === excludeDateKey) return;
+        const ex = appState.days[dKey]?.workout?.exercises?.[exerciseId];
+        if (ex && Number(ex.maxReps) > maxVal) {
+          maxVal = Number(ex.maxReps);
+        }
+      });
+      return maxVal;
+    }
+
+    function renderWorkoutAndMoodSection(day) {
+      const btnDone = document.getElementById('btn-workout-done');
+      if (day.workout.done) {
+        btnDone.textContent = 'Hecho';
+        btnDone.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold border bg-emerald-500/20 text-emerald-400 border-emerald-500/40 transition-all self-start sm:self-center';
+      } else {
+        btnDone.textContent = 'No hecho';
+        btnDone.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-300 border-rose-500/30 transition-all self-start sm:self-center';
+      }
+
+      document.querySelectorAll('.routine-btn').forEach(btn => {
+        if (btn.dataset.routine === day.workout.routine) {
+          btn.className = 'routine-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border bg-rose-600/20 text-rose-300 border-rose-500/50 text-center transition-all';
+        } else {
+          btn.className = 'routine-btn px-3 py-2.5 rounded-xl text-xs font-semibold border bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700 text-center transition-all';
+        }
+      });
+
+      const exContainer = document.getElementById('exercises-container');
+      exContainer.innerHTML = EXERCISE_LIST.map(ex => {
+        const record = day.workout.exercises[ex.id] || { sets: 0, maxReps: 0 };
+        const prevMax = getPreviousExerciseRecord(ex.id, selectedDateKey);
+        const isNewRecord = record.maxReps > 0 && prevMax > 0 && record.maxReps > prevMax;
+
+        return `
+          <div class="bg-slate-950/70 border ${isNewRecord ? 'border-amber-500/50' : 'border-slate-800'} rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-white">${ex.label}</span>
+              ${prevMax > 0 ? `<span class="text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded-md border border-slate-800">Récord previo: ${prevMax} ${ex.unit}</span>` : ''}
+              ${isNewRecord ? `<span class="text-[10px] font-extrabold text-amber-300 bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded-md animate-pulse">🏆 Nuevo Récord</span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+                <span class="text-[11px] text-slate-400">Series:</span>
+                <input type="number" min="0" max="30" value="${record.sets || ''}" placeholder="0" onchange="updateExerciseStat('${ex.id}', 'sets', this.value)" class="w-10 bg-transparent text-xs font-bold text-white text-center focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+                <span class="text-[11px] text-slate-400">Máx (${ex.unit}):</span>
+                <input type="number" min="0" max="999" value="${record.maxReps || ''}" placeholder="0" onchange="updateExerciseStat('${ex.id}', 'maxReps', this.value)" class="w-12 bg-transparent text-xs font-bold text-emerald-400 text-center focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('mood-value-display').textContent = `${day.mood || 7} / 10`;
+      const moodContainer = document.getElementById('mood-scale-buttons');
+      let moodBtnsHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const active = (day.mood || 7) === i;
+        moodBtnsHTML += `
+          <button onclick="setDailyMood(${i})" class="py-2 rounded-lg text-xs font-extrabold transition-all ${active ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25 scale-105' : 'bg-slate-950 text-slate-400 hover:bg-slate-800 border border-slate-800'}">
+            ${i}
+          </button>
+        `;
+      }
+      moodContainer.innerHTML = moodBtnsHTML;
+
+      document.getElementById('daily-free-note').value = day.freeNote || '';
+    }
+
+    function toggleWorkoutDone() {
+      const day = getDayData(selectedDateKey);
+      day.workout.done = !day.workout.done;
+      saveState();
+      renderWorkoutAndMoodSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+      if (day.workout.done) showToast('💪 Entrenamiento completado (+50 XP)');
+    }
+
+    function selectWorkoutRoutine(routineName) {
+      const day = getDayData(selectedDateKey);
+      day.workout.routine = routineName;
+      saveState();
+      renderWorkoutAndMoodSection(day);
+    }
+
+    function updateExerciseStat(exId, field, value) {
+      const day = getDayData(selectedDateKey);
+      if (!day.workout.exercises[exId]) {
+        day.workout.exercises[exId] = { sets: 0, maxReps: 0 };
+      }
+      day.workout.exercises[exId][field] = Math.max(0, parseInt(value || '0', 10));
+
+      // En Modo Día Difícil, si registra al menos 1 serie de lagartijas y sentadillas, marca rutina como hecha
+      if (day.hardDayMode && (day.workout.exercises.pushups?.sets >= 1 && day.workout.exercises.squats?.sets >= 1)) {
+        day.workout.done = true;
+      }
+
+      saveState();
+      renderWorkoutAndMoodSection(day);
+      updateProgressAndStreakUI();
+      updateProgressionUI(true);
+    }
+
+    function setDailyMood(val) {
+      const day = getDayData(selectedDateKey);
+      day.mood = val;
+      saveState();
+      renderWorkoutAndMoodSection(day);
+    }
+
+    function updateDailyNote(val) {
+      const day = getDayData(selectedDateKey);
+      day.freeNote = val;
+      saveState();
+    }
+
+    /**
+     * BUCLE MAESTRO EN TIEMPO REAL PARA CRONÓMETROS, POMODORO Y RECORDATORIOS
+     */
+    function startMasterTimerLoop() {
+      if (masterInterval) clearInterval(masterInterval);
+      masterInterval = setInterval(() => {
+        const now = Date.now();
+        let needsSave = false;
+
+        // 1. Meditación
+        const med = appState.activeTimers.meditation;
+        if (med.running && med.dateKey) {
+          const elapsed = Math.floor((now - med.lastTick) / 1000);
+          if (elapsed >= 1) {
+            med.remainingSeconds = Math.max(0, med.remainingSeconds - elapsed);
+            med.lastTick = now;
+            needsSave = true;
+
+            if (med.remainingSeconds === 0) {
+              med.running = false;
+              const d = getDayData(med.dateKey);
+              d.meditation.done = true;
+              d.meditation.completedMinutes = d.meditation.goalMinutes;
+              playGentleChime(false);
+              showToast(`🧘 ¡Meditación de ${d.meditation.goalMinutes} min completada!`);
+              if (currentTab === 'hoy' && selectedDateKey === med.dateKey) {
+                updateProgressAndStreakUI();
+                updateProgressionUI(true);
+              }
+            }
+
+            if (currentTab === 'hoy' && selectedDateKey === med.dateKey) {
+              renderSpiritualitySection(getDayData(selectedDateKey));
+            }
+          }
+        }
+
+        // 2. Cronómetros Libres de Edición y Estudio
+        ['editing', 'study'].forEach(type => {
+          const t = appState.activeTimers[type];
+          if (t.running && t.dateKey) {
+            const elapsed = Math.floor((now - t.lastTick) / 1000);
+            if (elapsed >= 1) {
+              const d = getDayData(t.dateKey);
+              if (type === 'editing') d.focus.editingSeconds += elapsed;
+              if (type === 'study') d.focus.studySeconds += elapsed;
+              t.lastTick = now;
+              needsSave = true;
+
+              if (currentTab === 'hoy' && selectedDateKey === t.dateKey) {
+                renderFocusTimersOnly(d);
+                updateProgressionUI(true);
+              }
+            }
+          }
+        });
+
+        // 3. Temporizador Pomodoro (suma segundos al bloque activo durante fase 'work')
+        const pomo = appState.activeTimers.pomodoro;
+        if (pomo.running && pomo.dateKey) {
+          const elapsed = Math.floor((now - pomo.lastTick) / 1000);
+          if (elapsed >= 1) {
+            pomo.remainingSeconds = Math.max(0, pomo.remainingSeconds - elapsed);
+            pomo.lastTick = now;
+            needsSave = true;
+
+            const d = getDayData(pomo.dateKey);
+            if (pomo.phase === 'work') {
+              if (pomo.target === 'editing') d.focus.editingSeconds += elapsed;
+              else d.focus.studySeconds += elapsed;
+            }
+
+            if (pomo.remainingSeconds === 0) {
+              playGentleChime(false);
+              if (pomo.phase === 'work') {
+                d.focus.pomodoroCycles = (d.focus.pomodoroCycles || 0) + 1;
+                pomo.phase = 'break';
+                pomo.remainingSeconds = pomo.mode === 'pomo50' ? 10 * 60 : 5 * 60;
+                showToast('🍅 ¡Bloque Pomodoro terminado! Inicia tu descanso.');
+              } else {
+                pomo.phase = 'work';
+                pomo.remainingSeconds = pomo.mode === 'pomo50' ? 50 * 60 : 25 * 60;
+                pomo.running = false;
+                showToast('⚡ Descanso terminado. ¿Listo para otro ciclo?');
+              }
+            }
+
+            if (currentTab === 'hoy' && selectedDateKey === pomo.dateKey) {
+              renderPrioritiesAndFocusSection(d);
+              updateProgressionUI(true);
+            }
+          }
+        }
+
+        // 4. Verificación de Recordatorios Locales (1 vez por minuto)
+        checkLocalReminders();
+
+        if (needsSave) saveState();
+      }, 1000);
+    }
+
+    /**
+     * =====================================================================
+     * PESTAÑA 2: "GRÁFICAS" + DETECTOR AUTOMÁTICO DE PATRONES
+     * =====================================================================
+     */
+    function setChartRange(daysCount) {
+      currentChartRange = daysCount;
+      renderChartsTab();
+    }
+
+    function getFilteredDateKeys(rangeDays) {
+      const allKeys = Object.keys(appState.days).sort();
+      if (rangeDays === 0) {
+        return allKeys.length > 0 ? allKeys : [getTodayKey()];
+      }
+      const keys = [];
+      for (let i = rangeDays - 1; i >= 0; i--) {
+        keys.push(getOffsetDateKey(-i));
+      }
+      return keys;
+    }
+
+    function renderPatternDetector() {
+      const container = document.getElementById('pattern-detector-cards');
+      const allDays = Object.values(appState.days);
+
+      if (allDays.length < 3) {
+        container.innerHTML = `
+          <div class="md:col-span-2 bg-slate-950/75 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 flex items-center justify-between gap-3">
+            <span>Registra al menos <strong>3 días</strong> (o carga los días de ejemplo en Respaldo) para que el motor analice tus correlaciones entre sueño, antojos, enfoque y energía.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const patterns = [];
+
+      // Patrón 1: Sueño (<6.5h vs >=6.5h) y Comida Mala
+      const lowSleepDays = allDays.filter(d => d.sleep?.totalHours > 0 && d.sleep.totalHours < 6.5);
+      const goodSleepDays = allDays.filter(d => d.sleep?.totalHours >= 6.5);
+      if (lowSleepDays.length > 0 && goodSleepDays.length > 0) {
+        const junkLowSleepPct = Math.round((lowSleepDays.filter(d => !d.nutrition?.zeroJunkFood).length / lowSleepDays.length) * 100);
+        const junkGoodSleepPct = Math.round((goodSleepDays.filter(d => !d.nutrition?.zeroJunkFood).length / goodSleepDays.length) * 100);
+        const diff = junkLowSleepPct - junkGoodSleepPct;
+        patterns.push({
+          tag: diff > 0 ? '⚠️ Sueño vs. Antojos' : '😴 Descanso Estable',
+          tagClass: diff > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+          text: diff > 0
+            ? `Los días que duermes menos de 6.5 horas, tienes un <strong>${diff}% más</strong> de probabilidad de romper tu dieta con comida mala (${junkLowSleepPct}% vs ${junkGoodSleepPct}%).`
+            : `Mantienes un control sólido de antojos (${100 - junkGoodSleepPct}% días limpios) cuando duermes más de 6.5 horas.`
+        });
+      }
+
+      // Patrón 2: Oración + Meditación vs Horas de Enfoque (Editando + Estudiando)
+      const spiritualDays = allDays.filter(d => d.prayer?.done && d.meditation?.done);
+      const nonSpiritualDays = allDays.filter(d => !d.prayer?.done || !d.meditation?.done);
+      if (spiritualDays.length > 0 && nonSpiritualDays.length > 0) {
+        const avgFocusSpir = spiritualDays.reduce((acc, d) => acc + ((d.focus?.editingSeconds || 0) + (d.focus?.studySeconds || 0)) / 3600, 0) / spiritualDays.length;
+        const avgFocusNon = nonSpiritualDays.reduce((acc, d) => acc + ((d.focus?.editingSeconds || 0) + (d.focus?.studySeconds || 0)) / 3600, 0) / nonSpiritualDays.length;
+        const diffHrs = (avgFocusSpir - avgFocusNon).toFixed(1);
+        patterns.push({
+          tag: '🧘 Claridad Mental y Enfoque',
+          tagClass: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+          text: Number(diffHrs) >= 0
+            ? `Cuando completas tu oración y meditación, tu tiempo promedio editando y estudiando sube <strong>+${diffHrs} horas</strong> por día (${avgFocusSpir.toFixed(1)}h vs ${avgFocusNon.toFixed(1)}h).`
+            : `Tus días con oración y meditación promedian <strong>${avgFocusSpir.toFixed(1)} horas</strong> de trabajo profundo.`
+        });
+      }
+
+      // Patrón 3: Entrenamiento vs Nivel de Energía/Ánimo
+      const workoutDays = allDays.filter(d => d.workout?.done);
+      const noWorkoutDays = allDays.filter(d => !d.workout?.done);
+      if (workoutDays.length > 0 && noWorkoutDays.length > 0) {
+        const moodWork = (workoutDays.reduce((acc, d) => acc + (d.mood || 7), 0) / workoutDays.length).toFixed(1);
+        const moodRest = (noWorkoutDays.reduce((acc, d) => acc + (d.mood || 7), 0) / noWorkoutDays.length).toFixed(1);
+        patterns.push({
+          tag: '💪 Ejercicio y Energía',
+          tagClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+          text: `Tu nivel de energía y ánimo promedio sube de <strong>${moodRest}/10</strong> a <strong>${moodWork}/10</strong> los días que completas tu rutina en casa.`
+        });
+      }
+
+      // Patrón 4: Principal disparador de comida mala
+      const triggerCounts = {};
+      allDays.forEach(d => {
+        (d.nutrition?.junkEntries || []).forEach(e => {
+          const trig = e.trigger || 'Sin etiqueta';
+          triggerCounts[trig] = (triggerCounts[trig] || 0) + 1;
+        });
+      });
+      const sortedTriggers = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedTriggers.length > 0) {
+        const [topTrig, count] = sortedTriggers[0];
+        patterns.push({
+          tag: '🍔 Disparador #1 de Antojos',
+          tagClass: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+          text: `Tu principal disparador de comida chatarra es <strong>"${escapeHTML(topTrig)}"</strong> (${count} ${count === 1 ? 'vez' : 'veces'}). Anticipar ese momento evitará recaídas.`
+        });
+      }
+
+      if (patterns.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300">
+            Sigue registrando tus horas de sueño, entrenamiento y enfoque para desbloquear comparativas automáticas entre tus hábitos.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = patterns.map(p => `
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1.5">
+          <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${p.tagClass}">${p.tag}</span>
+          <p class="text-xs text-slate-200 leading-relaxed">${p.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderChartsTab() {
+      document.querySelectorAll('.chart-range-btn').forEach(btn => {
+        const r = Number(btn.dataset.range);
+        if (r === currentChartRange) {
+          btn.className = 'chart-range-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white transition-all';
+        } else {
+          btn.className = 'chart-range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        }
+      });
+
+      // Renderizar Detector de Patrones
+      renderPatternDetector();
+
+      const dateKeys = getFilteredDateKeys(currentChartRange);
+      const shortLabels = dateKeys.map(k => {
+        const parts = k.split('-');
+        return `${parts[2]}/${parts[1]}`;
+      });
+
+      let recordedDays = 0;
+      let prayerDoneDays = 0;
+      let skincareTotalRatio = 0;
+      let cleanFoodDays = 0;
+
+      dateKeys.forEach(k => {
+        const d = appState.days[k];
+        if (d) {
+          recordedDays++;
+          if (d.prayer?.done) prayerDoneDays++;
+          const skinDone = SKINCARE_ITEMS.filter(i => d.skincare?.[i.id]).length;
+          skincareTotalRatio += (skinDone / SKINCARE_ITEMS.length);
+          if (d.nutrition?.zeroJunkFood) cleanFoodDays++;
+        }
+      });
+
+      const denom = Math.max(1, recordedDays);
+      document.getElementById('kpi-prayer-pct').textContent = `${Math.round((prayerDoneDays / denom) * 100)}%`;
+      document.getElementById('kpi-prayer-sub').textContent = `${prayerDoneDays} de ${recordedDays} días registrados`;
+      document.getElementById('kpi-skincare-pct').textContent = `${Math.round((skincareTotalRatio / denom) * 100)}%`;
+      document.getElementById('kpi-clean-pct').textContent = `${Math.round((cleanFoodDays / denom) * 100)}%`;
+      document.getElementById('kpi-clean-sub').textContent = `${cleanFoodDays} días limpios`;
+
+      renderGitHubHeatmap();
+
+      const sleepData = dateKeys.map(k => appState.days[k]?.sleep?.totalHours || 0);
+      const editHoursData = dateKeys.map(k => Math.round(((appState.days[k]?.focus?.editingSeconds || 0) / 3600) * 100) / 100);
+      const studyHoursData = dateKeys.map(k => Math.round(((appState.days[k]?.focus?.studySeconds || 0) / 3600) * 100) / 100);
+      const waterData = dateKeys.map(k => appState.days[k]?.waterLiters || 0);
+      const waterGoalLine = dateKeys.map(() => appState.settings.waterGoalLiters || 2.5);
+      const meditationData = dateKeys.map(k => {
+        const med = appState.days[k]?.meditation;
+        if (!med) return 0;
+        return med.completedMinutes || (med.done ? med.goalMinutes : 0);
+      });
+
+      const sortedPhys = [...appState.physicalRecords].sort((a, b) => a.date.localeCompare(b.date));
+      const filteredPhys = currentChartRange === 0
+        ? sortedPhys
+        : sortedPhys.filter(r => r.date >= getOffsetDateKey(-(currentChartRange - 1)));
+      const weightLabels = filteredPhys.map(r => {
+        const p = r.date.split('-');
+        return `${p[2]}/${p[1]}`;
+      });
+      const weightValues = filteredPhys.map(r => r.weight);
+
+      const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: '#9ca3af', font: { family: 'Inter', size: 11 } }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#6b7280', font: { size: 10 } },
+            grid: { color: 'rgba(31, 41, 55, 0.4)' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#6b7280', font: { size: 10 } },
+            grid: { color: 'rgba(31, 41, 55, 0.4)' }
+          }
+        }
+      };
+
+      renderOrUpdateChart('chart-weight', 'line', {
+        labels: weightLabels.length ? weightLabels : ['Sin registros'],
+        datasets: [{
+          label: 'Peso (kg)',
+          data: weightValues.length ? weightValues : [0],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16, 185, 129, 0.15)',
+          borderWidth: 2.5,
+          tension: 0.3,
+          fill: true,
+          pointBackgroundColor: '#34d399',
+          pointRadius: 4
+        }]
+      }, {
+        ...commonOptions,
+        scales: {
+          ...commonOptions.scales,
+          y: {
+            beginAtZero: false,
+            ticks: { color: '#6b7280', font: { size: 10 } },
+            grid: { color: 'rgba(31, 41, 55, 0.4)' }
+          }
+        }
+      });
+
+      renderOrUpdateChart('chart-sleep', 'bar', {
+        labels: shortLabels,
+        datasets: [{
+          label: 'Horas dormidas',
+          data: sleepData,
+          backgroundColor: sleepData.map(h => (h >= 7 && h <= 8.5) ? '#6366f1' : (h > 0 ? '#4f46e5aa' : '#1f2937')),
+          borderRadius: 6
+        }]
+      }, commonOptions);
+
+      renderOrUpdateChart('chart-focus', 'bar', {
+        labels: shortLabels,
+        datasets: [
+          {
+            label: 'Editando (hrs)',
+            data: editHoursData,
+            backgroundColor: '#f59e0b',
+            borderRadius: 5
+          },
+          {
+            label: 'Estudiando (hrs)',
+            data: studyHoursData,
+            backgroundColor: '#10b981',
+            borderRadius: 5
+          }
+        ]
+      }, commonOptions);
+
+      renderOrUpdateChart('chart-water', 'bar', {
+        labels: shortLabels,
+        datasets: [
+          {
+            type: 'line',
+            label: 'Meta (L)',
+            data: waterGoalLine,
+            borderColor: '#38bdf8',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            type: 'bar',
+            label: 'Agua tomada (L)',
+            data: waterData,
+            backgroundColor: 'rgba(14, 165, 233, 0.7)',
+            borderRadius: 6
+          }
+        ]
+      }, commonOptions);
+
+      renderOrUpdateChart('chart-meditation', 'line', {
+        labels: shortLabels,
+        datasets: [{
+          label: 'Minutos meditados',
+          data: meditationData,
+          borderColor: '#a78bfa',
+          backgroundColor: 'rgba(139, 92, 246, 0.18)',
+          borderWidth: 2.5,
+          tension: 0.3,
+          fill: true,
+          pointBackgroundColor: '#c4b5fd',
+          pointRadius: 3.5
+        }]
+      }, commonOptions);
+    }
+
+    function renderOrUpdateChart(canvasId, type, data, options) {
+      const ctx = document.getElementById(canvasId).getContext('2d');
+      if (chartInstances[canvasId]) {
+        chartInstances[canvasId].destroy();
+      }
+      chartInstances[canvasId] = new Chart(ctx, { type, data, options });
+    }
+
+    function renderGitHubHeatmap() {
+      const grid = document.getElementById('github-heatmap-grid');
+      let html = '';
+      for (let i = 59; i >= 0; i--) {
+        const key = getOffsetDateKey(-i);
+        const day = appState.days[key];
+        const pct = day ? calculateDayProgress(day) : 0;
+
+        let colorClass = 'bg-slate-800/80 border-slate-700/60';
+        if (pct >= 85) colorClass = 'bg-emerald-400 border-emerald-300';
+        else if (pct >= 65) colorClass = 'bg-emerald-500 border-emerald-400';
+        else if (pct >= 40) colorClass = 'bg-emerald-700 border-emerald-600';
+        else if (pct > 0) colorClass = 'bg-emerald-900 border-emerald-800';
+
+        html += `
+          <div onclick="openDayInTodayTab('${key}')" title="${key}: ${pct}% completado" class="aspect-square rounded-md border ${colorClass} transition-transform hover:scale-110 cursor-pointer flex items-center justify-center text-[9px] font-bold text-slate-950/70">
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    /**
+     * =====================================================================
+     * PESTAÑA 3: "FÍSICO" (PESO, ESTATURA, IMC Y COMPARATIVA DÍA 1 VS ACTUAL)
+     * =====================================================================
+     */
+    function renderFisicoTab() {
+      document.getElementById('physical-height-input').value = appState.settings.heightCm || 175;
+      const dateInput = document.getElementById('phys-record-date');
+      if (!dateInput.value) dateInput.value = getTodayKey();
+
+      const sorted = [...appState.physicalRecords].sort((a, b) => a.date.localeCompare(b.date));
+      const latest = sorted[sorted.length - 1];
+      const first = sorted[0];
+
+      const heightM = (appState.settings.heightCm || 175) / 100;
+      const bmiEl = document.getElementById('bmi-value-display');
+      const bmiCatEl = document.getElementById('bmi-category-display');
+
+      if (latest && latest.weight > 0 && heightM > 0) {
+        const bmi = latest.weight / (heightM * heightM);
+        bmiEl.textContent = bmi.toFixed(1);
+        if (bmi < 18.5) {
+          bmiCatEl.textContent = 'Bajo peso';
+          bmiCatEl.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300';
+        } else if (bmi < 25) {
+          bmiCatEl.textContent = 'Peso saludable';
+          bmiCatEl.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300';
+        } else if (bmi < 30) {
+          bmiCatEl.textContent = 'Sobrepeso';
+          bmiCatEl.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300';
+        } else {
+          bmiCatEl.textContent = 'Obesidad';
+          bmiCatEl.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300';
+        }
+      } else {
+        bmiEl.textContent = '--';
+        bmiCatEl.textContent = 'Registra tu peso';
+        bmiCatEl.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300';
+      }
+
+      const compContainer = document.getElementById('physical-comparison-cards');
+      const daysBadge = document.getElementById('comp-days-badge');
+
+      if (sorted.length === 0) {
+        daysBadge.textContent = 'Sin registros';
+        compContainer.innerHTML = `
+          <div class="sm:col-span-3 bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-xs text-slate-400">
+            Registra tu primera medición física abajo para iniciar tu comparativa automática de Día 1 vs. Actualidad.
+          </div>
+        `;
+      } else {
+        const d1 = new Date(first.date);
+        const d2 = new Date(latest.date);
+        const diffDays = Math.max(0, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+        daysBadge.textContent = `${diffDays} días transcurridos`;
+
+        const weightDiff = Math.round((latest.weight - first.weight) * 10) / 10;
+        const weightSign = weightDiff > 0 ? '+' : '';
+        const weightColor = weightDiff < 0 ? 'text-emerald-400' : (weightDiff > 0 ? 'text-amber-400' : 'text-slate-300');
+
+        const hasWaist = first.waist && latest.waist;
+        const waistDiff = hasWaist ? Math.round((latest.waist - first.waist) * 10) / 10 : null;
+        const waistSign = waistDiff > 0 ? '+' : '';
+
+        compContainer.innerHTML = `
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Día 1 (${first.date})</div>
+            <div class="text-xl font-extrabold text-white mt-0.5">${first.weight.toFixed(1)} kg</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Cintura: ${first.waist ? first.waist + ' cm' : 'N/A'}</div>
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Actualidad (${latest.date})</div>
+            <div class="text-xl font-extrabold text-emerald-400 mt-0.5">${latest.weight.toFixed(1)} kg</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Cintura: ${latest.waist ? latest.waist + ' cm' : 'N/A'}</div>
+          </div>
+
+          <div class="bg-slate-950/80 border border-emerald-500/25 rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Diferencia Neta</div>
+            <div class="text-xl font-extrabold ${weightColor} mt-0.5">${weightSign}${weightDiff.toFixed(1)} kg</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">
+              Cintura: ${hasWaist ? `${waistSign}${waistDiff.toFixed(1)} cm` : 'Sin comparar'}
+            </div>
+          </div>
+        `;
+      }
+
+      const tbody = document.getElementById('physical-records-tbody');
+      const descRecords = [...sorted].reverse();
+      if (descRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 px-3 text-center text-slate-500">Aún no hay mediciones físicas guardadas.</td></tr>`;
+      } else {
+        tbody.innerHTML = descRecords.map(rec => {
+          const recBmi = heightM > 0 ? (rec.weight / (heightM * heightM)).toFixed(1) : '--';
+          return `
+            <tr class="hover:bg-slate-800/40 transition-colors">
+              <td class="py-2.5 px-3 font-semibold text-slate-200 whitespace-nowrap">${rec.date}</td>
+              <td class="py-2.5 px-3 font-extrabold text-emerald-400 whitespace-nowrap">${rec.weight.toFixed(1)} kg</td>
+              <td class="py-2.5 px-3 text-slate-300">${recBmi}</td>
+              <td class="py-2.5 px-3 text-slate-300">${rec.waist ? rec.waist + ' cm' : '—'}</td>
+              <td class="py-2.5 px-3 text-slate-400 max-w-xs truncate">${escapeHTML(rec.note || '—')}</td>
+              <td class="py-2.5 px-3 text-right">
+                <button onclick="deletePhysicalRecord('${rec.id}')" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-1 rounded hover:bg-rose-950/40" title="Eliminar">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function saveUserHeight() {
+      const val = parseFloat(document.getElementById('physical-height-input').value);
+      if (isNaN(val) || val < 100 || val > 250) {
+        showToast('Ingresa una estatura válida entre 100 y 250 cm');
+        return;
+      }
+      appState.settings.heightCm = val;
+      saveState();
+      renderFisicoTab();
+      showToast(`📏 Estatura guardada: ${val} cm`);
+    }
+
+    function addPhysicalRecord() {
+      const dateVal = document.getElementById('phys-record-date').value;
+      const weightVal = parseFloat(document.getElementById('phys-record-weight').value);
+      const waistRaw = document.getElementById('phys-record-waist').value;
+      const waistVal = waistRaw ? parseFloat(waistRaw) : null;
+      const noteVal = document.getElementById('phys-record-note').value.trim();
+
+      if (!dateVal || isNaN(weightVal) || weightVal < 20 || weightVal > 350) {
+        showToast('Por favor ingresa una fecha y un peso válido en kg');
+        return;
+      }
+
+      appState.physicalRecords.push({
+        id: Date.now().toString(),
+        date: dateVal,
+        weight: weightVal,
+        waist: waistVal,
+        note: noteVal
+      });
+
+      document.getElementById('phys-record-weight').value = '';
+      document.getElementById('phys-record-waist').value = '';
+      document.getElementById('phys-record-note').value = '';
+
+      saveState();
+      renderFisicoTab();
+      showToast('⚖️ Medición física guardada');
+    }
+
+    function deletePhysicalRecord(id) {
+      appState.physicalRecords = appState.physicalRecords.filter(r => r.id !== id);
+      saveState();
+      renderFisicoTab();
+      showToast('Registro eliminado');
+    }
+
+    /**
+     * =====================================================================
+     * PESTAÑA 4: "HISTORIAL" (BITÁCORA COMPLETA Y REVISIONES SEMANALES)
+     * =====================================================================
+     */
+    function renderHistoryTab() {
+      // Revisiones semanales guardadas
+      const reviewsBox = document.getElementById('weekly-reviews-history-box');
+      const reviewsList = document.getElementById('weekly-reviews-list');
+      const reviewsArr = Object.values(appState.weeklyReviews || {}).sort((a, b) => b.weekKey.localeCompare(a.weekKey));
+
+      if (reviewsArr.length > 0) {
+        reviewsBox.classList.remove('hidden');
+        reviewsList.innerHTML = reviewsArr.map(rev => `
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-violet-300">Semana ${rev.weekKey}</span>
+              <span class="text-[10px] text-slate-400">${rev.dateSaved}</span>
+            </div>
+            <p class="text-slate-300"><strong class="text-emerald-400">Victoria:</strong> ${escapeHTML(rev.q1 || '—')}</p>
+            <p class="text-slate-300"><strong class="text-amber-400">Obstáculo:</strong> ${escapeHTML(rev.q2 || '—')}</p>
+            <p class="text-slate-300"><strong class="text-sky-400">Ajuste #1:</strong> ${escapeHTML(rev.q3 || '—')}</p>
+          </div>
+        `).join('');
+      } else {
+        reviewsBox.classList.add('hidden');
+      }
+
+      const query = (document.getElementById('history-search-input').value || '').toLowerCase().trim();
+      const filter = document.getElementById('history-filter-select').value;
+
+      const allDateKeys = Object.keys(appState.days).sort().reverse();
+      const filteredKeys = allDateKeys.filter(k => {
+        const d = appState.days[k];
+        if (!d) return false;
+
+        if (filter === 'prayer_yes' && !d.prayer?.done) return false;
+        if (filter === 'prayer_no' && d.prayer?.done) return false;
+        if (filter === 'meditation_yes' && !d.meditation?.done) return false;
+        if (filter === 'junk_zero' && !d.nutrition?.zeroJunkFood) return false;
+        if (filter === 'junk_had' && (!d.nutrition?.junkEntries || d.nutrition.junkEntries.length === 0)) return false;
+        if (filter === 'workout_yes' && !d.workout?.done) return false;
+        if (filter === 'hard_day' && !d.hardDayMode) return false;
+
+        if (query) {
+          const junkText = (d.nutrition?.junkEntries || []).map(e => `${e.name} ${e.trigger || ''}`).join(' ');
+          const haystack = `${k} ${formatHumanDate(k)} ${d.prayer?.note || ''} ${d.freeNote || ''} ${d.workout?.routine || ''} ${junkText}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      document.getElementById('history-count-badge').textContent = `${filteredKeys.length} días`;
+      const container = document.getElementById('history-cards-container');
+
+      if (filteredKeys.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
+            No se encontraron días registrados con esos criterios.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredKeys.map(k => {
+        const d = getDayData(k);
+        const pct = calculateDayProgress(d);
+        const dayXP = calculateDayXP(d);
+        const skinDone = SKINCARE_ITEMS.filter(i => d.skincare[i.id]).length;
+        const medMins = d.meditation.completedMinutes || (d.meditation.done ? d.meditation.goalMinutes : 0);
+        const editHrs = ((d.focus.editingSeconds || 0) / 3600).toFixed(1);
+        const studyHrs = ((d.focus.studySeconds || 0) / 3600).toFixed(1);
+        const junkEntries = d.nutrition.junkEntries || [];
+
+        const badgePill = (label, isDone) => `
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${isDone ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' : 'bg-rose-500/10 text-rose-300/80 border-rose-500/25'}">
+            ${label}: ${isDone ? 'Hecho' : 'No hecho'}
+          </span>
+        `;
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 hover:border-slate-700 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-extrabold text-white capitalize">${formatHumanDate(k)}</h3>
+                  ${d.hardDayMode ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">🛡️ Día Difícil</span>` : ''}
+                </div>
+                <span class="text-[11px] text-slate-400">Ánimo: <strong class="text-slate-200">${d.mood || 7}/10</strong> • Progreso: <strong class="text-emerald-400">${pct}%</strong> • <strong class="text-amber-400">+${dayXP} XP</strong></span>
+              </div>
+              <button onclick="openDayInTodayTab('${k}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-xs font-bold text-slate-200 hover:text-white transition-all self-start sm:self-center">
+                ✏️ Ver / Editar día
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${badgePill('🙏 Oración', d.prayer.done)}
+              ${badgePill(`🧘 Meditación (${medMins}m)`, d.meditation.done)}
+              ${badgePill(`✨ Skincare (${skinDone}/${SKINCARE_ITEMS.length})`, skinDone >= (d.hardDayMode ? 4 : 8))}
+              ${badgePill(`💪 Rutina (${d.workout.routine})`, d.workout.done)}
+              ${badgePill('🥗 Cero comida mala', d.nutrition.zeroJunkFood)}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 text-xs">
+              <div>
+                <span class="text-[10px] text-slate-400 block">😴 Sueño</span>
+                <strong class="text-white">${d.sleep.totalHours ? d.sleep.totalHours.toFixed(1) + ' hrs' : 'Sin reg.'}</strong>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">💧 Agua</span>
+                <strong class="text-sky-400">${(d.waterLiters || 0).toFixed(2)} L</strong>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">🎬 Editando</span>
+                <strong class="text-amber-400">${editHrs} hrs</strong>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">📚 Estudiando</span>
+                <strong class="text-emerald-400">${studyHrs} hrs</strong>
+              </div>
+            </div>
+
+            ${junkEntries.length > 0 ? `
+              <div class="bg-rose-950/25 border border-rose-500/25 rounded-xl p-2.5 text-xs text-rose-200">
+                <span class="font-bold text-rose-400">🍔 Comida mala anotada:</span>
+                ${junkEntries.map(e => `${escapeHTML(e.name)} (${e.time}${e.trigger ? ' • ' + escapeHTML(e.trigger) : ''})`).join(', ')}
+              </div>
+            ` : ''}
+
+            ${(d.prayer.note || d.freeNote) ? `
+              <div class="text-xs text-slate-300 space-y-1 pt-1">
+                ${d.prayer.note ? `<p><span class="text-violet-400 font-semibold">🙏 Oración:</span> ${escapeHTML(d.prayer.note)}</p>` : ''}
+                ${d.freeNote ? `<p><span class="text-slate-400 font-semibold">📝 Nota:</span> ${escapeHTML(d.freeNote)}</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDayInTodayTab(dateKey) {
+      selectedDateKey = dateKey;
+      switchTab('hoy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =====================================================================
+     * REVISIÓN SEMANAL GUIADA
+     * =====================================================================
+     */
+    function openWeeklyReviewModal() {
+      const wk = getWeekKey(selectedDateKey);
+      const existing = appState.weeklyReviews[wk] || { q1: '', q2: '', q3: '' };
+      document.getElementById('wr-q1').value = existing.q1 || '';
+      document.getElementById('wr-q2').value = existing.q2 || '';
+      document.getElementById('wr-q3').value = existing.q3 || '';
+      document.getElementById('weekly-review-modal').classList.remove('hidden');
+    }
+
+    function closeWeeklyReviewModal() {
+      document.getElementById('weekly-review-modal').classList.add('hidden');
+    }
+
+    function saveWeeklyReview() {
+      const q1 = document.getElementById('wr-q1').value.trim();
+      const q2 = document.getElementById('wr-q2').value.trim();
+      const q3 = document.getElementById('wr-q3').value.trim();
+      if (!q1 && !q2 && !q3) {
+        showToast('Responde al menos una pregunta para guardar');
+        return;
+      }
+      const wk = getWeekKey(selectedDateKey);
+      appState.weeklyReviews[wk] = {
+        weekKey: wk,
+        dateSaved: getTodayKey(),
+        q1,
+        q2,
+        q3
+      };
+      saveState();
+      closeWeeklyReviewModal();
+      updateProgressionUI(true);
+      if (currentTab === 'historial') renderHistoryTab();
+      if (currentTab === 'hoy') renderHoyTab();
+      showToast('🗓️ Revisión semanal guardada (+60 XP)');
+    }
+
+    /**
+     * =====================================================================
+     * RECORDATORIOS LOCALES EN EL NAVEGADOR
+     * =====================================================================
+     */
+    function openRemindersModal() {
+      const rem = appState.settings.reminders || {};
+      document.getElementById('rem-water-check').checked = !!rem.waterEvery2h;
+      document.getElementById('rem-night-check').checked = !!rem.nightCheck;
+      document.getElementById('rem-night-time').value = rem.nightTime || '22:00';
+      document.getElementById('reminders-modal').classList.remove('hidden');
+    }
+
+    function closeRemindersModal() {
+      document.getElementById('reminders-modal').classList.add('hidden');
+    }
+
+    function saveReminderSettings() {
+      appState.settings.reminders = {
+        waterEvery2h: document.getElementById('rem-water-check').checked,
+        nightCheck: document.getElementById('rem-night-check').checked,
+        nightTime: document.getElementById('rem-night-time').value || '22:00'
+      };
+      saveState();
+      showToast('🔔 Preferencias de avisos guardadas');
+    }
+
+    function requestBrowserNotificationPerm() {
+      if ('Notification' in window) {
+        Notification.requestPermission().then(perm => {
+          showToast(perm === 'granted' ? '✅ Notificaciones activadas' : 'ℹ️ Se usarán avisos sonoros dentro de la app');
+        });
+      } else {
+        showToast('ℹ️ Se usarán avisos sonoros dentro de la app');
+      }
+    }
+
+    function triggerLocalNotification(title, body) {
+      playGentleChime(false);
+      showToast(`${title}: ${body}`);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function checkLocalReminders() {
+      const now = new Date();
+      const hhmm = getCurrentTimeHHMM();
+      if (hhmm === lastReminderMinuteChecked) return;
+      lastReminderMinuteChecked = hhmm;
+
+      const rem = appState.settings.reminders;
+      if (!rem) return;
+
+      // Recordatorio de agua cada 2 horas pares entre 09:00 y 21:00 (en minuto 00)
+      if (rem.waterEvery2h && now.getMinutes() === 0 && now.getHours() >= 9 && now.getHours() <= 21 && now.getHours() % 2 === 0) {
+        triggerLocalNotification('💧 Hidratación LevelUp', 'Es momento de tomar un vaso de agua (+250 ml).');
+      }
+
+      // Recordatorio nocturno
+      if (rem.nightCheck && hhmm === rem.nightTime) {
+        triggerLocalNotification('🌙 Cierre Nocturno', 'Hora de tu lavado de cara nocturno, dientes y oración del día.');
+      }
+    }
+
+    /**
+     * =====================================================================
+     * RESPALDO JSON (EXPORTAR / IMPORTAR) Y DATOS DE EJEMPLO
+     * =====================================================================
+     */
+    function openBackupModal() {
+      document.getElementById('backup-modal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backup-modal').classList.add('hidden');
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `levelup-personal-respaldo-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeBackupModal();
+      showToast('⬇️ Respaldo .json descargado');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== 'object' || !imported.days) {
+            showToast('❌ Archivo JSON inválido');
+            return;
+          }
+          appState = {
+            ...appState,
+            ...imported,
+            settings: { ...appState.settings, ...(imported.settings || {}) },
+            days: imported.days || {},
+            physicalRecords: imported.physicalRecords || [],
+            weeklyReviews: imported.weeklyReviews || {}
+          };
+          saveState();
+          closeBackupModal();
+          switchTab(currentTab);
+          showToast('✅ Respaldo restaurado correctamente');
+        } catch (err) {
+          showToast('❌ Error al leer el archivo JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function loadDemoDataConfirm() {
+      const routines = ['Tren Superior / Empuje', 'Pierna y Core', 'Full Body', 'Descanso'];
+      const triggers = ['Desvelo', 'Estrés', 'Aburrimiento', 'Antojo social'];
+      for (let i = 14; i >= 1; i--) {
+        const key = getOffsetDateKey(-i);
+        const d = createEmptyDay(key);
+        const goodDay = i % 4 !== 0;
+
+        SKINCARE_ITEMS.forEach((item, idx) => {
+          d.skincare[item.id] = goodDay ? true : idx < 6;
+        });
+        d.prayer.done = i % 5 !== 0;
+        d.prayer.note = d.prayer.done ? 'Agradecido por el progreso diario y la disciplina.' : '';
+        d.meditation.goalMinutes = 10;
+        d.meditation.done = i % 3 !== 0;
+        d.meditation.completedMinutes = d.meditation.done ? 10 : 0;
+        d.waterLiters = goodDay ? 2.5 : 1.75;
+        d.sleep.startTime = goodDay ? '23:30' : '01:45';
+        d.sleep.endTime = goodDay ? '07:00' : '07:30';
+        d.sleep.totalHours = goodDay ? 7.5 : 5.8;
+        d.nutrition.meals = { breakfast: true, lunch: true, dinner: goodDay };
+        d.nutrition.zeroJunkFood = goodDay;
+        if (!goodDay) {
+          d.nutrition.junkEntries = [{
+            id: String(i),
+            name: 'Refresco y pan dulce',
+            time: '23:15',
+            trigger: triggers[i % triggers.length]
+          }];
+        }
+        d.focus.priorities = [
+          { text: 'Editar secuencia principal del video', done: true },
+          { text: 'Repasar notas clave del día', done: goodDay },
+          { text: 'Dejar lista ropa y agua para mañana', done: goodDay }
+        ];
+        d.focus.editingSeconds = (goodDay ? 2.5 : 1.0) * 3600;
+        d.focus.studySeconds = (goodDay ? 1.5 : 0.75) * 3600;
+        d.workout.routine = routines[i % routines.length];
+        d.workout.done = d.workout.routine !== 'Descanso';
+        d.workout.exercises.pushups = { sets: 4, maxReps: 20 + (14 - i) };
+        d.workout.exercises.squats = { sets: 4, maxReps: 30 + (14 - i) };
+        d.mood = goodDay ? 8 : 5;
+        d.freeNote = goodDay ? 'Excelente enfoque editando y buena energía.' : 'Dormí poco y me dio antojo en la noche.';
+
+        appState.days[key] = d;
+      }
+
+      if (appState.physicalRecords.length === 0) {
+        appState.physicalRecords = [
+          { id: 'demo1', date: getOffsetDateKey(-14), weight: 76.4, waist: 84.5, note: 'Día 1 - Punto de partida' },
+          { id: 'demo2', date: getOffsetDateKey(-7), weight: 75.6, waist: 83.5, note: 'Primera semana constante' },
+          { id: 'demo3', date: getOffsetDateKey(-1), weight: 74.9, waist: 82.5, note: 'Buen progreso y menos inflamación' }
+        ];
+      }
+
+      saveState();
+      closeBackupModal();
+      switchTab(currentTab);
+      showToast('✨ 14 días de ejemplo cargados');
+    }
+
+    /**
+     * MODAL PERSONALIZADO DE PROMPT (PARA META DE AGUA)
+     */
+    let promptCallback = null;
+    function openPromptModal(title, desc, defaultValue, onConfirm) {
+      document.getElementById('prompt-modal-title').textContent = title;
+      document.getElementById('prompt-modal-desc').textContent = desc;
+      const input = document.getElementById('prompt-modal-input');
+      input.value = defaultValue;
+      promptCallback = onConfirm;
+      document.getElementById('custom-prompt-modal').classList.remove('hidden');
+      input.focus();
+    }
+
+    function closePromptModal() {
+      document.getElementById('custom-prompt-modal').classList.add('hidden');
+      promptCallback = null;
+    }
+
+    document.getElementById('prompt-modal-confirm-btn').addEventListener('click', () => {
+      const val = document.getElementById('prompt-modal-input').value;
+      if (promptCallback) promptCallback(val);
+      closePromptModal();
+    });
+
+    /**
+     * SANITIZACIÓN DE TEXTO PARA EVITAR XSS
+     */
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * INICIALIZACIÓN AL CARGAR LA PÁGINA
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      selectedDateKey = getTodayKey();
+      getDayData(selectedDateKey);
+      updateAutosaveIndicator();
+      startMasterTimerLoop();
+      switchTab('hoy');
+    });
+  </script>
+</body>
+</html>
